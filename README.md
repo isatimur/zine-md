@@ -39,7 +39,7 @@ npx skills add isatimur/zine-md
 Command line (Node 20 or newer):
 
 ```bash
-npx zine-md render zine.json --out zine.html
+npx github:isatimur/zine-md render zine.json --out zine.html
 ```
 
 ## Ask your agent
