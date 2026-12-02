@@ -1,0 +1,66 @@
+{
+  "$schema": "../schema/zine-md.schema.json",
+  "title": "Moth Static: Tour Zine",
+  "author": "Moth Static",
+  "issue": "Autumn tour",
+  "theme": "comic",
+  "paper": "letter",
+  "lang": "en",
+  "pages": [
+    {
+      "blocks": [
+        { "type": "heading", "level": 1, "text": "Moth Static" },
+        { "type": "shape", "shape": "bolt", "size": "l", "color": "accent", "tilt": -6 },
+        { "type": "heading", "text": "Six towns. One van. No sleep." }
+      ]
+    },
+    {
+      "blocks": [
+        { "type": "heading", "text": "Who we are" },
+        { "type": "text", "text": "Three friends from a practice room behind a laundrette. Nell sings and breaks strings. Ravi plays bass standing on one leg. Osk hits things." },
+        { "type": "shape", "shape": "note", "size": "m", "color": "second" }
+      ]
+    },
+    {
+      "blocks": [
+        { "type": "heading", "text": "Day 1: the van" },
+        { "type": "text", "text": "The van is called Gloria. Gloria has one working speaker and strong opinions about hills." },
+        { "type": "quote", "text": "Is that smoke or just the fog machine?", "by": "Ravi, mile 40" }
+      ]
+    },
+    {
+      "blocks": [
+        { "type": "heading", "text": "Tonight's setlist" },
+        { "type": "list", "ordered": true, "items": ["Static Bloom", "Porch Light", "Moth to Flame (slow)", "Laundrette", "Gloria, Please Start", "New one, no name yet"] }
+      ]
+    },
+    {
+      "invert": true,
+      "align": "center",
+      "blocks": [
+        { "type": "heading", "text": "Lyrics: Porch Light" },
+        { "type": "quote", "text": "Leave the porch light on for me\nI'll come home the long way round\nevery moth in the neighbourhood\nknows the way to your door now" }
+      ]
+    },
+    {
+      "blocks": [
+        { "type": "heading", "text": "Day 4: the flood" },
+        { "type": "text", "text": "The venue flooded an hour before doors. We played in the car park under a gazebo. Forty people stayed. Best show yet." },
+        { "type": "shape", "shape": "drop", "size": "s", "color": "second" }
+      ]
+    },
+    {
+      "blocks": [
+        { "type": "heading", "text": "Things we learned" },
+        { "type": "list", "items": ["Pack two of every cable.", "Gloria needs oil, not hope.", "Say thank you to the sound person.", "Sleep is a rumour."] }
+      ]
+    },
+    {
+      "align": "center",
+      "blocks": [
+        { "type": "shape", "shape": "burst", "size": "l", "color": "accent", "text": "Thank you!", "tilt": -8 },
+        { "type": "text", "text": "To everyone who lent us a floor, a plug or a sandwich. Copy this zine and pass it on." }
+      ]
+    }
+  ]
+}

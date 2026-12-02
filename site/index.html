@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zine · Write eight pages of anything, print one sheet, fold it into a zine.</title>
+<meta name="description" content="Write eight pages of anything, print one sheet, fold it into a zine. An open-source agent skill and zero-dependency Node CLI with five themes, A4 and US Letter.">
+<link rel="canonical" href="https://isatimur.github.io/zine-md/">
+<meta name="theme-color" content="#1c4a3b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Zine">
+<meta property="og:description" content="Write eight pages of anything, print one sheet, fold it into a zine.">
+<meta property="og:url" content="https://isatimur.github.io/zine-md/">
+<meta property="og:image" content="https://isatimur.github.io/zine-md/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Zine: a printed mini-zine sheet with eight pages, the top row upside down, next to the folded zine.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&amp;family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;family=Courier+Prime:wght@400;700&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="mat">
+<header class="top">
+  <div class="wrap top-row">
+    <a class="wordmark" href="./" aria-label="zine-md home"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14 12 19v32l20-5z" fill="#fbfaf6" stroke="#141414" stroke-width="3" stroke-linejoin="round"/><path d="M32 14l20 5v32l-20-5z" fill="#ffe14d" stroke="#141414" stroke-width="3" stroke-linejoin="round"/><path d="M8 33h48" stroke="#ff2d87" stroke-width="3.5" stroke-dasharray="5 3.5" stroke-linecap="round"/></svg>zine-md</a>
+    <nav aria-label="Sections">
+      <ul class="nav">
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#fold">Fold</a></li>
+        <li><a href="#themes">Themes</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="https://github.com/isatimur/zine-md">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Agent skill · zero-dependency CLI</p>
+      <h1>Eight pages. One sheet. <span class="cutline">One cut.</span></h1>
+      <p class="lede">Write eight pages of anything, print one sheet, fold it into a zine. Your agent lays out the pages, puts them in the right order on the sheet, and turns the top row upside down so the fold works.</p>
+      <div class="cta">
+        <a class="btn" href="#install">Install the skill</a>
+        <a class="btn btn-quiet" href="#fold">See the fold</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <figure class="hero-sheet"><img src="shots/riso.jpg" width="1797" height="1270" alt="A printed A4 mini-zine sheet in the riso theme: eight pages of a Portuguese food map, the top row printed upside down, with dashed fold lines and a solid cut line in the middle."></figure>
+      <span class="tag tag-sheet">The sheet you print</span>
+      <figure class="hero-cover"><img src="shots/cover-mapa-do-bairro.jpg" width="643" height="909" alt="The cover of the same zine after folding: Comer em Vila Serena, a pocket food map in pink and blue."></figure>
+      <span class="tag tag-cover">The zine you fold</span>
+    </div>
+  </div>
+</section>
+</div>
+
+<section class="section" id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">How it works</p>
+      <h2>Ask, print, fold.</h2>
+      <p>You do not need a layout program or a ruler. You need a printer, scissors and five minutes.</p>
+    </div>
+    <ol class="steps">
+      <li><h3>Tell your agent what it is about</h3><p>A bike repair guide, seven poems, the best cafés on your street. The skill asks for what is missing and writes eight short pages as a small JSON file. It never invents facts.</p></li>
+      <li><h3>Pick a look and print one sheet</h3><p>It shows your cover in three themes side by side. Pick one, and it renders one HTML file. Print it on A4 or US Letter, landscape, with no margins.</p></li>
+      <li><h3>Fold, cut once, and hand it out</h3><p>Fold on the dashed lines, cut the solid line, push the ends together. You hold a zine that reads from page 1 to page 8. Make a hundred on a copier.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section fold" id="fold">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">The fold guide</p>
+      <h2>One sheet becomes eight pages.</h2>
+      <p>The engine places every page where the fold needs it. The four pages on the top row print upside down; after the fold they stand the right way up.</p>
+    </div>
+    <div class="fold-layout">
+      <figure class="sheetmap">
+        <svg viewBox="0 0 400 220" role="img" aria-labelledby="map-title">
+          <title id="map-title">The sheet map. Top row, left to right: pages 5, 4, 3 and 2, upside down. Bottom row: pages 6, 7, 8 (the back cover) and 1 (the front cover). The cut runs along the middle, across the two centre columns.</title>
+          <rect x="1" y="1" width="398" height="218" fill="#fff" stroke="#141414" stroke-width="2"/>
+          <rect x="300" y="110" width="99" height="109" fill="#ffe14d"/>
+          <g stroke="#141414" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="6 5">
+            <path d="M100 1v218M200 1v218M300 1v218M1 110h99M300 110h99"/>
+          </g>
+          <path d="M100 110h200" stroke="#ff2d87" stroke-width="4"/>
+          <g font-family="Unbounded, Arial Black, sans-serif" font-weight="800" font-size="42" text-anchor="middle" fill="#141414">
+            <text transform="translate(50 55) rotate(180)" dy=".35em">5</text>
+            <text transform="translate(150 55) rotate(180)" dy=".35em">4</text>
+            <text transform="translate(250 55) rotate(180)" dy=".35em">3</text>
+            <text transform="translate(350 55) rotate(180)" dy=".35em">2</text>
+            <text x="50" y="165" dy=".35em">6</text>
+            <text x="150" y="165" dy=".35em">7</text>
+            <text x="250" y="165" dy=".35em">8</text>
+            <text x="350" y="165" dy=".35em">1</text>
+          </g>
+          <g font-family="Courier Prime, Courier New, monospace" font-weight="700" font-size="12" text-anchor="middle" fill="#141414">
+            <text x="250" y="206">BACK</text>
+            <text x="350" y="206">COVER</text>
+          </g>
+          <g transform="translate(200 110)" fill="none" stroke="#ff2d87" stroke-width="3"><circle cx="-14" cy="-8" r="6" fill="#fff"/><circle cx="-14" cy="8" r="6" fill="#fff"/><path d="M-9-5 14 6M-9 5 14-6" stroke-linecap="round"/></g>
+        </svg>
+        <figcaption><b>Dashed lines fold. The pink line is the only cut.</b> Run <code>zine-md order</code> to print this map for any zine, and <code>--paper letter</code> for US Letter.</figcaption>
+      </figure>
+      <ol class="fold-steps">
+        <li>
+          <div class="pic"><svg viewBox="0 0 160 100" aria-hidden="true"><rect x="20" y="15" width="120" height="70" fill="#fff" stroke="#141414" stroke-width="1.6"/><rect x="110" y="50" width="30" height="35" fill="#ffe14d" stroke="#141414" stroke-width="1.6"/><path d="M50 15v70M80 15v70M110 15v70M20 50h120" stroke="#141414" stroke-opacity=".35" stroke-dasharray="3 3"/><g font-family="Unbounded, Arial Black, sans-serif" font-weight="800" font-size="13" text-anchor="middle" fill="#141414"><text transform="translate(35 32) rotate(180)" dy=".35em">5</text><text transform="translate(65 32) rotate(180)" dy=".35em">4</text><text transform="translate(95 32) rotate(180)" dy=".35em">3</text><text transform="translate(125 32) rotate(180)" dy=".35em">2</text><text x="35" y="68" dy=".35em">6</text><text x="65" y="68" dy=".35em">7</text><text x="95" y="68" dy=".35em">8</text><text x="125" y="68" dy=".35em">1</text></g></svg></div>
+          <h3>Print the sheet</h3>
+          <p>Landscape, margins none, scale 100%, background graphics on. The top row comes out upside down. That is right.</p>
+        </li>
+        <li>
+          <div class="pic"><svg viewBox="0 0 160 100" aria-hidden="true"><rect x="20" y="15" width="120" height="70" fill="#fff" stroke="#141414" stroke-width="1.6"/><path d="M50 15v70M80 15v70M110 15v70M20 50h120" stroke="#141414" stroke-width="1.4" stroke-dasharray="4 3"/><path d="M146 22c10 10 10 46 0 56" fill="none" stroke="#ff2d87" stroke-width="2.4" stroke-linecap="round"/><path d="m140 74 6 5 2-8" fill="none" stroke="#ff2d87" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 8c22-8 58-8 80 0" fill="none" stroke="#ff2d87" stroke-width="2.4" stroke-linecap="round"/><path d="m102 3 6 5-7 3" fill="none" stroke="#ff2d87" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>Crease every fold</h3>
+          <p>Fold the sheet in half both ways, then into quarters the long way. Crease each fold hard and open it again.</p>
+        </li>
+        <li>
+          <div class="pic"><svg viewBox="0 0 160 100" aria-hidden="true"><rect x="50" y="15" width="60" height="70" fill="#fff" stroke="#141414" stroke-width="1.6"/><path d="M50 15v70" stroke="#141414" stroke-width="3.2"/><path d="M80 15v70M80 50h30" stroke="#141414" stroke-opacity=".35" stroke-dasharray="3 3"/><path d="M50 50h30" stroke="#ff2d87" stroke-width="3"/><g transform="translate(92 50)" fill="none" stroke="#ff2d87" stroke-width="2.2"><circle cx="10" cy="-6" r="4.5" fill="#fff"/><circle cx="10" cy="6" r="4.5" fill="#fff"/><path d="M6-3-12 4M6 3-12-4" stroke-linecap="round"/></g><text x="40" y="92" font-family="Courier Prime, monospace" font-size="8" font-weight="700" fill="#141414">fold</text></svg></div>
+          <h3>Fold in half and cut</h3>
+          <p>Fold short edge to short edge. From the folded edge, cut along the middle crease to the next crease. Stop there.</p>
+        </li>
+        <li>
+          <div class="pic"><svg viewBox="0 0 160 100" aria-hidden="true"><rect x="20" y="38" width="120" height="36" fill="#fff" stroke="#141414" stroke-width="1.6"/><path d="M50 38v36M80 38v36M110 38v36" stroke="#141414" stroke-opacity=".35" stroke-dasharray="3 3"/><path d="M50 38h60" stroke="#ff2d87" stroke-width="3"/><path d="M76 38q4 6 8 0" fill="#e9e7de" stroke="#141414" stroke-width="1.2"/><path d="M4 56h12M156 56h-12" stroke="#ff2d87" stroke-width="2.4" stroke-linecap="round"/><path d="m11 51 5 5-5 5M149 51l-5 5 5 5" fill="none" stroke="#ff2d87" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><g font-family="Unbounded, Arial Black, sans-serif" font-weight="800" font-size="11" text-anchor="middle" fill="#141414"><text x="35" y="60">6</text><text x="65" y="60">7</text><text x="95" y="60">8</text><text x="125" y="60">1</text></g></svg></div>
+          <h3>Open it and fold the long way</h3>
+          <p>Unfold, then fold long edge to long edge with the print outside. The cut now sits along the top fold.</p>
+        </li>
+        <li>
+          <div class="pic"><svg viewBox="0 0 160 100" aria-hidden="true"><g stroke="#141414" stroke-width="1.6" stroke-linejoin="round"><path d="M80 50 44 30v40z" fill="#fff"/><path d="M80 50l36-20v40z" fill="#fff"/><path d="M80 50 60 14h40z" fill="#ffe14d"/><path d="M80 50 60 86h40z" fill="#fff"/></g><path d="M30 50h8M130 50h-8" stroke="#ff2d87" stroke-width="2.4" stroke-linecap="round"/><path d="m33 45 5 5-5 5M127 45l-5 5 5 5" fill="none" stroke="#ff2d87" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>Push the ends together</h3>
+          <p>Hold both ends and push them toward the middle. The cut opens into a diamond, and the sheet stands up as a plus sign.</p>
+        </li>
+        <li>
+          <div class="pic"><svg viewBox="0 0 160 100" aria-hidden="true"><path d="M58 18h48v66H58z" fill="#fff" stroke="#141414" stroke-width="1.6"/><path d="M62 14h48v66H62z" fill="#ffe14d" stroke="#141414" stroke-width="1.6"/><path d="M62 14v66" stroke="#141414" stroke-width="3"/><text x="86" y="52" text-anchor="middle" font-family="Unbounded, Arial Black, sans-serif" font-weight="800" font-size="22" fill="#141414">1</text><text x="86" y="70" text-anchor="middle" font-family="Courier Prime, monospace" font-weight="700" font-size="8" fill="#141414">COVER</text></svg></div>
+          <h3>Fold it flat, cover on the front</h3>
+          <p>Wrap the pages round so page 1 faces you and page 8 is on the back. Press the spine. It reads 1 to 8.</p>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<div class="mat">
+<section class="section" id="themes">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Five themes</p>
+      <h2>Each one a different shelf in the zine shop.</h2>
+      <p>Every theme has its own type, paper and page furniture. These are real printed sheets from the engine.</p>
+    </div>
+    <div class="themes">
+      <figure class="theme"><a href="examples/pond-detectives-punk.html"><div class="shot"><img src="shots/punk.jpg" width="1797" height="1270" loading="lazy" alt="Punk theme sheet: ransom-note headings cut from black, white, yellow and pink scraps, typewriter text on taped paper strips, xerox grain."></div></a>
+        <figcaption><b>punk</b><h3>Cut &amp; paste</h3><p>Ransom-note headings, typewriter strips, tape and photocopy grain.</p></figcaption></figure>
+      <figure class="theme"><a href="examples/mapa-do-bairro-riso.html"><div class="shot"><img src="shots/riso.jpg" width="1797" height="1270" loading="lazy" alt="Riso theme sheet: blue and fluorescent pink ink, slightly slipped plates, halftone dots and a mono typeface."></div></a>
+        <figcaption><b>riso</b><h3>Two-colour riso</h3><p>Fluorescent pink and blue, slipped plates, halftone dots.</p></figcaption></figure>
+      <figure class="theme"><a href="examples/moth-static-comic.html"><div class="shot"><img src="shots/comic.jpg" width="1690" height="1306" loading="lazy" alt="Comic theme sheet: yellow caption boxes, speech balloons, Ben-Day dots and a sunburst cover for a band tour zine."></div></a>
+        <figcaption><b>comic</b><h3>Comic panels</h3><p>Inked panels, caption boxes, speech balloons, a sunburst cover.</p></figcaption></figure>
+      <figure class="theme"><a href="examples/small-hours-chapbook.html"><div class="shot"><img src="shots/chapbook.jpg" width="1797" height="1270" loading="lazy" alt="Chapbook theme sheet: poems set in an old-style serif with italic titles, small capitals and wide margins, one navy page."></div></a>
+        <figcaption><b>chapbook</b><h3>Quiet chapbook</h3><p>Old-style serif, italic titles, small capitals, wide margins.</p></figcaption></figure>
+      <figure class="theme"><a href="examples/pond-detectives-field.html"><div class="shot"><img src="shots/field.jpg" width="1797" height="1270" loading="lazy" alt="Field theme sheet: graph paper, handwritten green headings, checkbox lists, a specimen label and a kraft-paper cover."></div></a>
+        <figcaption><b>field</b><h3>Field notes</h3><p>Graph paper, handwritten headings, specimen labels, a kraft cover.</p></figcaption></figure>
+    </div>
+  </div>
+</section>
+</div>
+
+<section class="section" id="layouts">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Three layouts</p>
+      <h2>Fold it, staple it, or read it on screen.</h2>
+      <p>The same JSON gives you a print sheet and a web page. Sixteen pages make a stapled booklet.</p>
+    </div>
+    <div class="layouts">
+      <article class="layout">
+        <div class="pic"><img src="shots/chapbook.jpg" width="1797" height="1270" loading="lazy" alt="A mini-zine sheet: eight pages of poems on one landscape page."></div>
+        <div class="body"><p class="mono">mini · 8 pages</p><h3>One sheet, one cut</h3><p>The classic fold-and-cut zine. A4 or US Letter, top row upside down, faint fold and cut guides.</p></div>
+      </article>
+      <article class="layout">
+        <div class="pic"><img src="shots/booklet.jpg" width="1798" height="1272" loading="lazy" alt="One side of a booklet sheet: page 2 on the left and page 15 on the right, with a dashed fold in the middle."></div>
+        <div class="body"><p class="mono">booklet · 16 pages</p><h3>Four sheets, both sides</h3><p>Saddle-stitched: sheet 1 carries pages 16, 1, 2 and 15. Print double-sided, flip on the short edge, nest, staple.</p></div>
+      </article>
+      <article class="layout">
+        <div class="pic"><img src="shots/cover-small-hours.jpg" width="643" height="909" loading="lazy" alt="The cover of Small Hours in the reading view."></div>
+        <div class="body"><p class="mono">reading · the web</p><h3>Page order, as spreads</h3><p>Cover, then spreads, then the back cover. Post it, share the link, or <a href="examples/small-hours-reading.html">read Small Hours now</a>.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="examples" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Examples</p>
+      <h2>Five zines to steal from.</h2>
+      <p>All five are made up: the people, the places and the band. Open one to read it, or print its sheet.</p>
+    </div>
+    <ul class="examples">
+      <li class="example"><a class="cover" href="examples/loose-spoke-reading.html"><img src="shots/cover-loose-spoke.jpg" width="512" height="725" loading="lazy" alt="Cover of Fix Your Own Bike: ransom-note title over a black bike wheel."></a><h3>Fix Your Own Bike</h3><p>A 16-page repair guide from a bike collective. Punk, booklet.</p><p class="links"><a href="examples/loose-spoke-reading.html">Read</a><a href="examples/loose-spoke-punk.html">Print</a></p></li>
+      <li class="example"><a class="cover" href="examples/small-hours-reading.html"><img src="shots/cover-small-hours.jpg" width="643" height="909" loading="lazy" alt="Cover of Small Hours: a quiet serif title in a thin double frame."></a><h3>Small Hours</h3><p>Seven poems written between two and five in the morning. Chapbook.</p><p class="links"><a href="examples/small-hours-reading.html">Read</a><a href="examples/small-hours-chapbook.html">Print</a></p></li>
+      <li class="example"><a class="cover" href="examples/mapa-do-bairro-reading.html"><img src="shots/cover-mapa-do-bairro.jpg" width="643" height="909" loading="lazy" alt="Cover of Comer em Vila Serena: a pink and blue riso title with a map pin."></a><h3 lang="pt-PT">Comer em Vila Serena</h3><p>A neighbourhood food map, in Portuguese. Riso.</p><p class="links"><a href="examples/mapa-do-bairro-reading.html">Read</a><a href="examples/mapa-do-bairro-riso.html">Print</a></p></li>
+      <li class="example"><a class="cover" href="examples/moth-static-reading.html"><img src="shots/cover-moth-static.jpg" width="643" height="994" loading="lazy" alt="Cover of Moth Static: a comic title on a yellow sunburst with a lightning bolt."></a><h3>Moth Static</h3><p>A band's tour zine: six towns, one van. Comic.</p><p class="links"><a href="examples/moth-static-reading.html">Read</a><a href="examples/moth-static-comic.html">Print</a></p></li>
+      <li class="example"><a class="cover" href="examples/pond-detectives-reading.html"><img src="shots/cover-pond-detectives.jpg" width="643" height="909" loading="lazy" alt="Cover of Pond Detectives: a handwritten title on a white label over kraft paper, with a green leaf."></a><h3>Pond Detectives</h3><p>A nature zine for kids, with boxes to tick. Field notes.</p><p class="links"><a href="examples/pond-detectives-reading.html">Read</a><a href="examples/pond-detectives-field.html">Print</a></p></li>
+    </ul>
+  </div>
+</section>
+
+<div class="mat">
+<section class="section" id="install">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Install</p>
+      <h2>Three ways in.</h2>
+      <p>The engine is one Node script with no dependencies. Node 20 or newer. Playwright is optional, for PDF export.</p>
+    </div>
+    <div class="install-grid">
+      <div class="install-card"><h3>Claude Code</h3><p>Add the plugin from its marketplace.</p><pre><code>/plugin marketplace add isatimur/zine-md
+/plugin install zine-md@zine-md</code></pre></div>
+      <div class="install-card"><h3>Any agent</h3><p>Cursor, Codex and others, with <a href="https://skills.sh">skills.sh</a>.</p><pre><code>npx skills add isatimur/zine-md</code></pre></div>
+      <div class="install-card"><h3>Command line</h3><p>Render a JSON file yourself.</p><pre><code>npx zine-md render zine.json
+npx zine-md order zine.json</code></pre></div>
+    </div>
+    <p class="ask"><b>Then ask your agent</b>Make a zine about fixing a flat tyre for our Saturday bike workshop. Eight pages, punk style, A4.</p>
+  </div>
+</section>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h2>zine-md</h2>
+        <ul>
+          <li><a href="https://github.com/isatimur/zine-md">Source on GitHub</a></li>
+          <li><a href="https://github.com/isatimur/zine-md/blob/main/skills/zine-md/references/schema.md">The zine JSON format</a></li>
+          <li><a href="https://github.com/isatimur/zine-md/releases">Releases</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>More agent skills</h2>
+        <ul>
+          <li><a href="https://github.com/isatimur/presentation-md">presentation-md</a> <span>slide decks</span></li>
+          <li><a href="https://github.com/isatimur/menu-md">menu-md</a> <span>restaurant menus</span></li>
+          <li><a href="https://github.com/isatimur/invoice-md">invoice-md</a> <span>invoices</span></li>
+          <li><a href="https://github.com/isatimur/certificate-md">certificate-md</a> <span>certificates</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">Open source under the MIT licence. Every zine on this page is fictional and was rendered by the engine.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-PT" dir="ltr" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comer em Vila Serena</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&amp;family=DM+Mono:ital,wght@0,400;0,500;1,400&amp;display=swap">
+<style>
+
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#d6d6d2;min-height:100vh;display:flex;flex-direction:column;align-items:center;gap:28px;padding:28px 16px 48px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#1d1d1f}
+.howto{max-width:980px;font-size:14px;line-height:1.5;color:#33343a;text-align:center}
+.howto b{color:#111}
+.howto a{color:inherit}
+.zine{display:flex;flex-direction:column;align-items:center;gap:28px}
+.sheet{position:relative;flex:none;width:var(--sw);height:var(--sh);background:#fff;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.1),0 18px 40px rgba(0,0,0,.18)}
+.slot{position:absolute;overflow:hidden}
+.slot-r180{transform:rotate(180deg)}
+.guides{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.sheet-mark{position:absolute;top:1.6mm;left:50%;transform:translateX(-50%);font:600 5.5pt/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#8a8a8a;background:rgba(255,255,255,.85);padding:.6mm 1.4mm;border-radius:.6mm;white-space:nowrap}
+.pg{position:relative;width:100%;height:100%;overflow:hidden;display:flex;flex-direction:column;
+  font-size:calc(var(--u) * 3.15 * var(--scale, 1));line-height:1.36;overflow-wrap:anywhere;hyphens:auto}
+.pg-body{position:relative;z-index:1;flex:1 1 auto;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:.8em}
+.pg-cover.pg-align-top .pg-body{justify-content:space-between}
+.pg-align-center .pg-body{justify-content:center}
+.pg-align-bottom .pg-body{justify-content:flex-end}
+.b{flex:none;min-width:0;position:relative}
+.b-text p+p{margin-top:.6em}
+.b-list{list-style:none}
+.b-list li{position:relative;padding-inline-start:1.3em}
+.b-list li+li{margin-top:.25em}
+.b-list li::before{position:absolute;inset-inline-start:0}
+.b-ordered{counter-reset:n}
+.b-ordered li{counter-increment:n}
+.b-ordered li::before{content:counter(n)}
+.pg-mast{display:flex;justify-content:space-between;gap:1em;flex-wrap:wrap}
+.b-color-accent{color:var(--c-accent)}.b-color-ink{color:var(--c-ink)}.b-color-second{color:var(--c-second)}
+.b-color-accent .b-shape-text,.b-color-second .b-shape-text{color:var(--c-on-accent,var(--c-ink))}
+.b-color-ink .b-shape-text{color:var(--c-paper)}
+.b-shape svg{--shape-vein:var(--c-paper)}
+.b-quote blockquote p+p{margin-top:.5em}
+.b-image{flex:1 1 0;min-height:calc(var(--u) * 16);display:flex;flex-direction:column;gap:.4em;transform:rotate(var(--tilt,var(--tilt-default,0deg)))}
+.b-frame{flex:1 1 0;min-height:0;position:relative;overflow:hidden}
+.b-frame img{display:block;width:100%;height:100%;object-fit:cover}
+.b-fit-contain{flex:0 1 auto;min-height:0}
+.b-fit-contain .b-frame{flex:0 1 auto}
+.b-fit-contain .b-frame img{height:auto;max-height:calc(var(--u) * 50);object-fit:contain}
+.b-heading{hyphens:manual}
+.b-missing{display:grid;place-items:center;border:1px dashed currentColor;font-size:.8em;opacity:.7;padding:.5em;text-align:center}
+.b-shape{display:grid;place-items:center;align-self:center;transform:rotate(var(--tilt,var(--tilt-default,0deg)))}
+.b-shape svg{grid-area:1/1;display:block;height:calc(var(--u) * var(--sz));width:auto;overflow:visible}
+.b-size-s{--sz:11}.b-size-m{--sz:20}.b-size-l{--sz:32}
+.b-shape-text{grid-area:1/1;position:relative;z-index:1;max-width:calc(var(--u) * var(--sz) * .8);text-align:center;line-height:1.05;font-weight:700}
+.pg-folio{position:absolute;z-index:2;bottom:calc(var(--u) * 3);font-size:calc(var(--u) * 2.3);line-height:1}
+.pg-even .pg-folio{inset-inline-start:calc(var(--u) * 4)}
+.pg-odd .pg-folio{inset-inline-end:calc(var(--u) * 4)}
+.rv-head{text-align:center;max-width:640px}
+.rv-head h1{font-size:22px;line-height:1.2}
+.rv-head p{font-size:14px;color:#55565c;margin-top:4px}
+.rv{display:flex;flex-direction:column;align-items:center;gap:36px;--u:var(--u-screen)}
+.spread{display:flex;flex-direction:column;align-items:center;gap:10px}
+.spread-pages{display:flex;justify-content:center;box-shadow:0 1px 2px rgba(0,0,0,.1),0 18px 40px rgba(0,0,0,.18)}
+.spread figcaption{font-size:12px;color:#5d5e64;letter-spacing:.08em}
+.rv-page{flex:none;width:calc(var(--pw) * var(--u));height:calc(var(--ph) * var(--u));position:relative;overflow:hidden}
+.preview-row{display:flex;flex-wrap:wrap;gap:36px;justify-content:center;align-items:flex-start}
+.preview{display:flex;flex-direction:column;align-items:center;gap:14px}
+.preview .spread-pages{box-shadow:0 1px 2px rgba(0,0,0,.1),0 12px 28px rgba(0,0,0,.16)}
+.preview>figcaption{font:500 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1d1d1f}
+.preview>figcaption span{color:#5f6066;font-weight:400}
+@media (max-width:719px){.spread-pages{flex-direction:column}}
+@media print{
+  html,body{width:var(--page-w);height:var(--page-h)}
+  body{background:none;padding:0;display:block;min-height:0;gap:0}
+  .howto{display:none}
+  .zine{display:block}
+  .sheet{box-shadow:none;break-after:page;page-break-after:always}
+  .sheet:last-child{break-after:auto;page-break-after:auto}
+}
+
+.theme-riso .pg{--c-ink:#1f5bd8;--c-paper:#fbfaf6;--c-accent:#ff4fa3;--c-second:#1f5bd8;--c-on-accent:#1f5bd8;
+  background:#fbfaf6;color:#1f5bd8;font-family:"DM Mono","Courier New","Noto Sans Arabic","Noto Sans JP",monospace;font-size:calc(var(--u)*2.95*var(--scale,1));padding:calc(var(--u)*6) calc(var(--u)*6) calc(var(--u)*8.5)}
+.theme-riso .pg::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .4 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");background-size:calc(var(--u)*36);opacity:.22;mix-blend-mode:multiply}
+.theme-riso .pg-cover::before,.theme-riso .pg-back::before{content:"";position:absolute;right:calc(var(--u)*-16);bottom:calc(var(--u)*-12);width:calc(var(--u)*78);height:calc(var(--u)*78);border-radius:50%;background-image:radial-gradient(circle, #ff4fa3 0 32%, transparent 35%);background-size:calc(var(--u)*2.2) calc(var(--u)*2.2);-webkit-mask-image:radial-gradient(circle,#000 0 30%,rgba(0,0,0,.35) 62%,transparent 70%);mask-image:radial-gradient(circle,#000 0 30%,rgba(0,0,0,.35) 62%,transparent 70%)}
+.theme-riso .pg-back::before{right:auto;left:calc(var(--u)*-20);top:calc(var(--u)*-18);bottom:auto}
+.theme-riso .pg-invert{background:#1f5bd8;color:#fbfaf6;--c-ink:#fbfaf6;--c-paper:#1f5bd8;--c-second:#fbfaf6;--c-on-accent:#1f5bd8}
+.theme-riso .pg-invert::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle, rgba(255,255,255,.16) 0 32%, transparent 35%);background-size:calc(var(--u)*2.2) calc(var(--u)*2.2)}
+.theme-riso .pg-mast{font-size:.82em;text-transform:uppercase;letter-spacing:.1em;border-bottom:calc(var(--u)*.5) solid currentColor;padding-bottom:.5em;color:#ff4fa3;mix-blend-mode:multiply}
+.theme-riso .pg-invert .pg-mast{mix-blend-mode:normal}
+.theme-riso .b-heading{font-family:"Bricolage Grotesque","Arial Narrow",Arial,sans-serif;font-weight:800;font-stretch:85%;line-height:.95;letter-spacing:-.01em;padding-bottom:.06em;text-shadow:calc(var(--u)*.45) calc(var(--u)*.35) 0 #ff4fa3}
+.theme-riso .b-h1{font-size:3.2em;font-variation-settings:"opsz" 96;text-transform:uppercase;letter-spacing:-.025em;text-shadow:calc(var(--u)*.9) calc(var(--u)*.7) 0 #ff4fa3}
+.theme-riso .b-h2{font-size:1.7em;font-weight:700;font-variation-settings:"opsz" 36}
+.theme-riso .b-text{line-height:1.5}
+.theme-riso .b-list{line-height:1.45}
+.theme-riso .b-list li+li{border-top:calc(var(--u)*.25) dotted currentColor;padding-top:.3em}
+.theme-riso .b-list:not(.b-ordered) li::before{content:"";top:.42em;width:.62em;height:.62em;border-radius:50%;background:#ff4fa3;mix-blend-mode:multiply}
+.theme-riso .b-list li+li::before{top:.72em}
+.theme-riso .b-ordered li::before{content:counter(n,decimal-leading-zero);color:#ff4fa3;font-weight:500}
+.theme-riso .b-ordered li{padding-inline-start:1.9em}
+.theme-riso .b-quote{padding:.4em 0 .4em 1em;border-inline-start:calc(var(--u)*1.6) solid #ff4fa3}
+.theme-riso .b-quote blockquote{font-family:"Bricolage Grotesque",Arial,sans-serif;font-weight:700;font-size:1.5em;line-height:1.08;letter-spacing:-.01em}
+.theme-riso .b-quote figcaption{margin-top:.5em;font-size:.86em;color:#ff4fa3}
+.theme-riso .pg-invert .b-quote figcaption{color:#ff4fa3}
+.theme-riso .b-frame{background:#ff4fa3}
+.theme-riso .b-frame img{filter:grayscale(1) contrast(1.25) brightness(1.06);mix-blend-mode:multiply}
+.theme-riso .b-image:nth-child(even) .b-frame{background:#8fb4ff}
+.theme-riso .b-image figcaption{font-size:.8em;font-style:italic}
+.theme-riso .b-shape svg{mix-blend-mode:multiply}
+.theme-riso .pg-invert .b-shape svg{mix-blend-mode:normal}
+.theme-riso .b-shape-text{font-family:"Bricolage Grotesque",Arial,sans-serif;font-weight:800;font-size:1.35em;text-transform:uppercase;letter-spacing:-.01em}
+.theme-riso .pg-folio{font-family:"DM Mono",monospace;font-weight:500;color:#ff4fa3;font-size:calc(var(--u)*2.6)}
+.theme-riso .pg-folio::before{content:"p. "}
+
+</style>
+</head>
+<body>
+<div class="zine theme-riso"><style>.rv{--pw:74.25;--ph:105;--u-screen:min(5.4px,calc((100vw - 40px) / 74.25))}
+@media (min-width:720px){.rv{--u-screen:min(5.4px,calc((100vw - 96px) / 148.5))}}</style>
+<header class="rv-head"><h1 dir="auto">Comer em Vila Serena</h1><p><span dir="auto">Mapa n.º 1</span> · <span dir="auto">Associação de Moradores de Vila Serena</span></p></header>
+<div class="rv"><figure class="spread"><div class="spread-pages"><div class="rv-page"><section class="pg pg-cover pg-n1 pg-odd pg-align-top" data-page="1"><div class="pg-body"><p class="pg-mast"><span dir="auto">Mapa n.º 1</span><span dir="auto">Associação de Moradores de Vila Serena</span></p><h2 class="b b-heading b-h1" dir="auto"><span class="w">Comer</span> <span class="w">em</span> <span class="w">Vila</span> <span class="w">Serena</span></h2><div class="b b-text"><p dir="auto">Um mapa de bolso para quem tem fome e pouca pressa. Seis sítios, escolhidos pelos vizinhos.</p></div><div class="b b-shape b-shape-pin b-size-l b-color-second" style="--tilt:-8deg"><svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M50 96S16 60 16 36a34 34 0 0 1 68 0c0 24-34 60-34 60z"/><circle cx="50" cy="36" r="12" fill="var(--shape-vein,#fff)"/></svg></div></div></section></div></div><figcaption>1 / 8</figcaption></figure>
+<figure class="spread"><div class="spread-pages"><div class="rv-page"><section class="pg pg-inside pg-n2 pg-even pg-align-top" data-page="2"><div class="pg-body"><h2 class="b b-heading b-h2" dir="auto"><span class="w">O</span> <span class="w">mapa</span></h2><figure class="b b-image b-fit-contain"><div class="b-frame"><img src="data:image/svg+xml,&lt;svg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 200 150&#39;&gt;&lt;rect width=&#39;200&#39; height=&#39;150&#39; fill=&#39;white&#39;/&gt;&lt;path d=&#39;M-5 118 C40 104 70 136 120 120 S180 92 205 98&#39; fill=&#39;none&#39; stroke=&#39;black&#39; stroke-opacity=&#39;.22&#39; stroke-width=&#39;12&#39;/&gt;&lt;g stroke=&#39;black&#39; stroke-width=&#39;3.2&#39; fill=&#39;none&#39; stroke-linecap=&#39;round&#39;&gt;&lt;path d=&#39;M8 22 L192 34&#39;/&gt;&lt;path d=&#39;M34 4 L52 146&#39;/&gt;&lt;path d=&#39;M122 4 L108 108&#39;/&gt;&lt;path d=&#39;M4 70 L196 62&#39;/&gt;&lt;path d=&#39;M152 34 L176 104&#39;/&gt;&lt;/g&gt;&lt;g font-family=&#39;monospace&#39; font-size=&#39;10&#39; font-weight=&#39;bold&#39; text-anchor=&#39;middle&#39;&gt;&lt;circle cx=&#39;42&#39; cy=&#39;26&#39; r=&#39;8.5&#39;/&gt;&lt;text x=&#39;42&#39; y=&#39;29.5&#39; fill=&#39;white&#39;&gt;1&lt;/text&gt;&lt;circle cx=&#39;116&#39; cy=&#39;48&#39; r=&#39;8.5&#39;/&gt;&lt;text x=&#39;116&#39; y=&#39;51.5&#39; fill=&#39;white&#39;&gt;2&lt;/text&gt;&lt;circle cx=&#39;80&#39; cy=&#39;66&#39; r=&#39;8.5&#39;/&gt;&lt;text x=&#39;80&#39; y=&#39;69.5&#39; fill=&#39;white&#39;&gt;3&lt;/text&gt;&lt;circle cx=&#39;164&#39; cy=&#39;64&#39; r=&#39;8.5&#39;/&gt;&lt;text x=&#39;164&#39; y=&#39;67.5&#39; fill=&#39;white&#39;&gt;4&lt;/text&gt;&lt;circle cx=&#39;48&#39; cy=&#39;98&#39; r=&#39;8.5&#39;/&gt;&lt;text x=&#39;48&#39; y=&#39;101.5&#39; fill=&#39;white&#39;&gt;5&lt;/text&gt;&lt;circle cx=&#39;112&#39; cy=&#39;92&#39; r=&#39;8.5&#39;/&gt;&lt;text x=&#39;112&#39; y=&#39;95.5&#39; fill=&#39;white&#39;&gt;6&lt;/text&gt;&lt;/g&gt;&lt;g font-family=&#39;monospace&#39; font-size=&#39;6.5&#39; fill=&#39;black&#39;&gt;&lt;text x=&#39;60&#39; y=&#39;17&#39;&gt;R. DAS AMORAS&lt;/text&gt;&lt;text x=&#39;130&#39; y=&#39;59&#39;&gt;AV. DO LARGO&lt;/text&gt;&lt;text x=&#39;140&#39; y=&#39;134&#39;&gt;RIBEIRA&lt;/text&gt;&lt;/g&gt;&lt;/svg&gt;" alt="Mapa desenhado de Vila Serena com seis pontos numerados, quatro ruas e a ribeira em baixo"></div><figcaption dir="auto">Seis paragens, nenhuma a mais de dez minutos a pé.</figcaption></figure></div><span class="pg-folio" aria-hidden="true">2</span></section></div><div class="rv-page"><section class="pg pg-inside pg-n3 pg-odd pg-align-top" data-page="3"><div class="pg-body"><h2 class="b b-heading b-h2" dir="auto"><span class="w">1</span> <span class="w">·</span> <span class="w">Tasca</span> <span class="w">da</span> <span class="w">Dona</span> <span class="w">Lurdes</span></h2><div class="b b-text"><p dir="auto">Prato do dia escrito a giz. Às quintas há bacalhau à Brás e fila à porta.</p></div><h2 class="b b-heading b-h2" dir="auto"><span class="w">2</span> <span class="w">·</span> <span class="w">Padaria</span> <span class="w">Flor</span> <span class="w">do</span> <span class="w">Trigo</span></h2><div class="b b-text"><p dir="auto">Pão de mistura ainda quente às sete da manhã. Leve saco de pano.</p></div></div><span class="pg-folio" aria-hidden="true">3</span></section></div></div><figcaption>2–3 / 8</figcaption></figure>
+<figure class="spread"><div class="spread-pages"><div class="rv-page"><section class="pg pg-inside pg-n4 pg-even pg-align-center pg-invert" data-page="4"><div class="pg-body"><figure class="b b-quote"><blockquote dir="auto"><p dir="auto">Aqui ninguém come sozinho. Se a mesa está cheia, chega-se para lá.</p></blockquote><figcaption dir="auto">dito à porta da tasca</figcaption></figure><div class="b b-shape b-shape-burst b-size-m b-color-accent" style="--tilt:10deg"><svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><polygon points="50,1 56.42,13.56 66.76,3.96 68.5,17.96 81.5,12.46 78.34,26.22 92.44,25.5 84.77,37.35 98.26,41.49 87,50 98.26,58.51 84.77,62.65 92.44,74.5 78.34,73.78 81.5,87.54 68.5,82.04 66.76,96.04 56.42,86.44 50,99 43.58,86.44 33.24,96.04 31.5,82.04 18.5,87.54 21.66,73.78 7.56,74.5 15.23,62.65 1.74,58.51 13,50 1.74,41.49 15.23,37.35 7.56,25.5 21.66,26.22 18.5,12.46 31.5,17.96 33.24,3.96 43.58,13.56"/></svg><span class="b-shape-text" dir="auto">Fome!</span></div></div><span class="pg-folio" aria-hidden="true">4</span></section></div><div class="rv-page"><section class="pg pg-inside pg-n5 pg-odd pg-align-top" data-page="5"><div class="pg-body"><h2 class="b b-heading b-h2" dir="auto"><span class="w">3</span> <span class="w">·</span> <span class="w">Mercado</span> <span class="w">do</span> <span class="w">Largo</span></h2><div class="b b-text"><p dir="auto">Fruta da época, queijo da serra e uma banca de flores. Sábado de manhã é o melhor dia.</p></div><h2 class="b b-heading b-h2" dir="auto"><span class="w">4</span> <span class="w">·</span> <span class="w">Café</span> <span class="w">Andorinha</span></h2><div class="b b-text"><p dir="auto">Esplanada ao sol da tarde. Peça uma bica e um pastel de feijão.</p></div></div><span class="pg-folio" aria-hidden="true">5</span></section></div></div><figcaption>4–5 / 8</figcaption></figure>
+<figure class="spread"><div class="spread-pages"><div class="rv-page"><section class="pg pg-inside pg-n6 pg-even pg-align-top" data-page="6"><div class="pg-body"><h2 class="b b-heading b-h2" dir="auto"><span class="w">5</span> <span class="w">·</span> <span class="w">Churrasqueira</span> <span class="w">O</span> <span class="w">Brasido</span></h2><div class="b b-text"><p dir="auto">Frango no carvão para levar. Ligue antes ao domingo.</p></div><h2 class="b b-heading b-h2" dir="auto"><span class="w">6</span> <span class="w">·</span> <span class="w">Gelataria</span> <span class="w">Ribeira</span></h2><div class="b b-text"><p dir="auto">Gelado de limão e manjericão, junto à água. Fecha no inverno.</p></div></div><span class="pg-folio" aria-hidden="true">6</span></section></div><div class="rv-page"><section class="pg pg-inside pg-n7 pg-odd pg-align-top" data-page="7"><div class="pg-body"><h2 class="b b-heading b-h2" dir="auto"><span class="w">Regras</span> <span class="w">da</span> <span class="w">casa</span></h2><ol class="b b-list b-ordered"><li dir="auto">Cumprimente quem está ao balcão.</li><li dir="auto">Pague em dinheiro nos sítios pequenos.</li><li dir="auto">Devolva o copo da esplanada.</li><li dir="auto">Conte a um vizinho o que provou.</li></ol></div><span class="pg-folio" aria-hidden="true">7</span></section></div></div><figcaption>6–7 / 8</figcaption></figure>
+<figure class="spread"><div class="spread-pages"><div class="rv-page"><section class="pg pg-back pg-n8 pg-even pg-align-bottom" data-page="8"><div class="pg-body"><div class="b b-shape b-shape-flower b-size-m b-color-accent"><svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><circle cx="50" cy="24" r="20"/><circle cx="72.52" cy="37" r="20"/><circle cx="72.52" cy="63" r="20"/><circle cx="50" cy="76" r="20"/><circle cx="27.48" cy="63" r="20"/><circle cx="27.48" cy="37" r="20"/><circle cx="50" cy="50" r="16" fill="var(--shape-vein,#fff)"/></svg></div><div class="b b-text"><p dir="auto">Feito à mão pelos moradores de Vila Serena. Imprima, dobre, corte uma vez e passe a outra pessoa.</p></div><h2 class="b b-heading b-h2" dir="auto"><span class="w">Bom</span> <span class="w">apetite.</span></h2></div></section></div></div><figcaption>8 / 8</figcaption></figure></div></div>
+<script>(function(){function over(b){var k=b.children,lo=1e9,hi=-1e9;for(var i=0;i<k.length;i++){lo=Math.min(lo,k[i].offsetTop);hi=Math.max(hi,k[i].offsetTop+k[i].offsetHeight);}return k.length>0&&hi-lo>b.clientHeight+1;}
+function fit(){var bad=0;document.querySelectorAll('.pg').forEach(function(p){var b=p.querySelector('.pg-body');var s=1;p.style.setProperty('--scale','1');while(over(b)&&s>0.5){s=Math.round((s-0.03)*100)/100;p.style.setProperty('--scale',String(s));}p.setAttribute('data-scale',String(s));if(over(b))bad++;});document.documentElement.setAttribute('data-fit',bad?'overflow':'ok');}
+var t;fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fit,120);});})();</script>
+</body>
+</html>

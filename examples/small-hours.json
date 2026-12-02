@@ -1,0 +1,63 @@
+{
+  "$schema": "../schema/zine-md.schema.json",
+  "title": "Small Hours",
+  "author": "Ines Marlowe",
+  "issue": "Chapbook No. 2",
+  "theme": "chapbook",
+  "paper": "a4",
+  "lang": "en",
+  "pages": [
+    {
+      "align": "center",
+      "blocks": [
+        { "type": "heading", "level": 1, "text": "Small Hours" },
+        { "type": "text", "text": "seven poems written\nbetween two and five\nin the morning" }
+      ]
+    },
+    {
+      "blocks": [
+        { "type": "heading", "text": "Kettle" },
+        { "type": "text", "text": "The kettle starts its long vowel\nbefore I know I filled it.\n\nTwo cups out of habit.\nOne of them goes back\non the shelf, unwashed,\nnever used." }
+      ]
+    },
+    {
+      "blocks": [
+        { "type": "heading", "text": "Night bus" },
+        { "type": "text", "text": "Upstairs, front seat,\nthe whole street comes at me\nlike a held breath.\n\nA man asleep with a cake box\non his knees. Somebody\nis waiting up for that cake." }
+      ]
+    },
+    {
+      "align": "center",
+      "invert": true,
+      "blocks": [
+        { "type": "shape", "shape": "moon", "size": "m", "color": "accent" },
+        { "type": "quote", "text": "The city sleeps in shifts.\nTonight it is my turn\nto keep the lights on." }
+      ]
+    },
+    {
+      "blocks": [
+        { "type": "heading", "text": "Inventory of the windowsill" },
+        { "type": "list", "items": ["a basil plant, mostly stalk", "a postcard of a lake I have not seen", "three keys to doors I no longer have", "the moth, who stays"] }
+      ]
+    },
+    {
+      "blocks": [
+        { "type": "heading", "text": "Letter not sent" },
+        { "type": "text", "text": "I wrote you a page about the rain\nand it turned into a page\nabout your coat,\nthe green one,\nthe one you left on the hook\nso there would be\na reason to come back." }
+      ]
+    },
+    {
+      "blocks": [
+        { "type": "heading", "text": "Five a.m." },
+        { "type": "text", "text": "The baker downstairs\nopens the oven and the whole house\nrises a little.\n\nI put the pen down.\nThe birds take over\nthe night shift's last report." }
+      ]
+    },
+    {
+      "align": "bottom",
+      "blocks": [
+        { "type": "shape", "shape": "spiral", "size": "s", "color": "second" },
+        { "type": "text", "text": "Small Hours was written in a rented room above a bakery.\n\nPrinted on one sheet of paper. Fold it, cut it once, keep it in a coat pocket." }
+      ]
+    }
+  ]
+}

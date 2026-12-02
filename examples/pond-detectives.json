@@ -1,0 +1,67 @@
+{
+  "$schema": "../schema/zine-md.schema.json",
+  "title": "Pond Detectives",
+  "author": "Hazel Lane Nature Club",
+  "issue": "Field book 3",
+  "theme": "field",
+  "paper": "a4",
+  "lang": "en",
+  "pages": [
+    {
+      "align": "center",
+      "blocks": [
+        { "type": "heading", "level": 1, "text": "Pond Detectives" },
+        { "type": "shape", "shape": "leaf", "size": "m", "color": "accent", "tilt": -12 },
+        { "type": "text", "text": "This field book belongs to:\n\n____________________" }
+      ]
+    },
+    {
+      "blocks": [
+        { "type": "heading", "text": "Before you go" },
+        { "type": "list", "items": ["Bring a grown-up.", "Wear boots you can get muddy.", "Pack a white tray, a net and a jar.", "Stay on the bank. Never lean far over."] }
+      ]
+    },
+    {
+      "blocks": [
+        { "type": "heading", "text": "How to pond dip" },
+        { "type": "list", "ordered": true, "items": ["Fill the tray with pond water.", "Sweep the net slowly in a figure of eight.", "Turn the net out into the tray.", "Look closely. Count. Draw.", "Pour everything gently back."] }
+      ]
+    },
+    {
+      "blocks": [
+        { "type": "heading", "text": "Spot it!" },
+        { "type": "list", "items": ["Pond skater (walks on water)", "Water boatman (swims upside down)", "Snail with a spiral shell", "Tadpole, or a froglet with legs", "Damselfly resting on a reed"] }
+      ]
+    },
+    {
+      "blocks": [
+        { "type": "heading", "text": "Detective notes" },
+        { "type": "quote", "text": "Draw the strangest creature you found. How many legs does it have?", "by": "Specimen no. 1" },
+        { "type": "shape", "shape": "eye", "size": "s", "color": "second" }
+      ]
+    },
+    {
+      "invert": true,
+      "align": "center",
+      "blocks": [
+        { "type": "heading", "text": "Did you know?" },
+        { "type": "text", "text": "A dragonfly spends most of its life under water as a nymph. It climbs up a reed, splits its skin, and flies away." },
+        { "type": "shape", "shape": "sun", "size": "s", "color": "second" }
+      ]
+    },
+    {
+      "blocks": [
+        { "type": "heading", "text": "My pond day" },
+        { "type": "text", "text": "Date: __________\n\nWeather: __________\n\nBest find: __________\n\nI counted ______ creatures." }
+      ]
+    },
+    {
+      "align": "bottom",
+      "blocks": [
+        { "type": "shape", "shape": "drop", "size": "m", "color": "accent" },
+        { "type": "text", "text": "Ponds are homes. Leave every creature where you found it, and wash your hands when you get back." },
+        { "type": "heading", "text": "Happy dipping!" }
+      ]
+    }
+  ]
+}

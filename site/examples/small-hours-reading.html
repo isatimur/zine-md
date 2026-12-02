@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Small Hours</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&amp;family=EB+Garamond:ital,wght@0,400;0,500;1,400&amp;display=swap">
+<style>
+
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#d6d6d2;min-height:100vh;display:flex;flex-direction:column;align-items:center;gap:28px;padding:28px 16px 48px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#1d1d1f}
+.howto{max-width:980px;font-size:14px;line-height:1.5;color:#33343a;text-align:center}
+.howto b{color:#111}
+.howto a{color:inherit}
+.zine{display:flex;flex-direction:column;align-items:center;gap:28px}
+.sheet{position:relative;flex:none;width:var(--sw);height:var(--sh);background:#fff;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.1),0 18px 40px rgba(0,0,0,.18)}
+.slot{position:absolute;overflow:hidden}
+.slot-r180{transform:rotate(180deg)}
+.guides{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.sheet-mark{position:absolute;top:1.6mm;left:50%;transform:translateX(-50%);font:600 5.5pt/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#8a8a8a;background:rgba(255,255,255,.85);padding:.6mm 1.4mm;border-radius:.6mm;white-space:nowrap}
+.pg{position:relative;width:100%;height:100%;overflow:hidden;display:flex;flex-direction:column;
+  font-size:calc(var(--u) * 3.15 * var(--scale, 1));line-height:1.36;overflow-wrap:anywhere;hyphens:auto}
+.pg-body{position:relative;z-index:1;flex:1 1 auto;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:.8em}
+.pg-cover.pg-align-top .pg-body{justify-content:space-between}
+.pg-align-center .pg-body{justify-content:center}
+.pg-align-bottom .pg-body{justify-content:flex-end}
+.b{flex:none;min-width:0;position:relative}
+.b-text p+p{margin-top:.6em}
+.b-list{list-style:none}
+.b-list li{position:relative;padding-inline-start:1.3em}
+.b-list li+li{margin-top:.25em}
+.b-list li::before{position:absolute;inset-inline-start:0}
+.b-ordered{counter-reset:n}
+.b-ordered li{counter-increment:n}
+.b-ordered li::before{content:counter(n)}
+.pg-mast{display:flex;justify-content:space-between;gap:1em;flex-wrap:wrap}
+.b-color-accent{color:var(--c-accent)}.b-color-ink{color:var(--c-ink)}.b-color-second{color:var(--c-second)}
+.b-color-accent .b-shape-text,.b-color-second .b-shape-text{color:var(--c-on-accent,var(--c-ink))}
+.b-color-ink .b-shape-text{color:var(--c-paper)}
+.b-shape svg{--shape-vein:var(--c-paper)}
+.b-quote blockquote p+p{margin-top:.5em}
+.b-image{flex:1 1 0;min-height:calc(var(--u) * 16);display:flex;flex-direction:column;gap:.4em;transform:rotate(var(--tilt,var(--tilt-default,0deg)))}
+.b-frame{flex:1 1 0;min-height:0;position:relative;overflow:hidden}
+.b-frame img{display:block;width:100%;height:100%;object-fit:cover}
+.b-fit-contain{flex:0 1 auto;min-height:0}
+.b-fit-contain .b-frame{flex:0 1 auto}
+.b-fit-contain .b-frame img{height:auto;max-height:calc(var(--u) * 50);object-fit:contain}
+.b-heading{hyphens:manual}
+.b-missing{display:grid;place-items:center;border:1px dashed currentColor;font-size:.8em;opacity:.7;padding:.5em;text-align:center}
+.b-shape{display:grid;place-items:center;align-self:center;transform:rotate(var(--tilt,var(--tilt-default,0deg)))}
+.b-shape svg{grid-area:1/1;display:block;height:calc(var(--u) * var(--sz));width:auto;overflow:visible}
+.b-size-s{--sz:11}.b-size-m{--sz:20}.b-size-l{--sz:32}
+.b-shape-text{grid-area:1/1;position:relative;z-index:1;max-width:calc(var(--u) * var(--sz) * .8);text-align:center;line-height:1.05;font-weight:700}
+.pg-folio{position:absolute;z-index:2;bottom:calc(var(--u) * 3);font-size:calc(var(--u) * 2.3);line-height:1}
+.pg-even .pg-folio{inset-inline-start:calc(var(--u) * 4)}
+.pg-odd .pg-folio{inset-inline-end:calc(var(--u) * 4)}
+.rv-head{text-align:center;max-width:640px}
+.rv-head h1{font-size:22px;line-height:1.2}
+.rv-head p{font-size:14px;color:#55565c;margin-top:4px}
+.rv{display:flex;flex-direction:column;align-items:center;gap:36px;--u:var(--u-screen)}
+.spread{display:flex;flex-direction:column;align-items:center;gap:10px}
+.spread-pages{display:flex;justify-content:center;box-shadow:0 1px 2px rgba(0,0,0,.1),0 18px 40px rgba(0,0,0,.18)}
+.spread figcaption{font-size:12px;color:#5d5e64;letter-spacing:.08em}
+.rv-page{flex:none;width:calc(var(--pw) * var(--u));height:calc(var(--ph) * var(--u));position:relative;overflow:hidden}
+.preview-row{display:flex;flex-wrap:wrap;gap:36px;justify-content:center;align-items:flex-start}
+.preview{display:flex;flex-direction:column;align-items:center;gap:14px}
+.preview .spread-pages{box-shadow:0 1px 2px rgba(0,0,0,.1),0 12px 28px rgba(0,0,0,.16)}
+.preview>figcaption{font:500 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1d1d1f}
+.preview>figcaption span{color:#5f6066;font-weight:400}
+@media (max-width:719px){.spread-pages{flex-direction:column}}
+@media print{
+  html,body{width:var(--page-w);height:var(--page-h)}
+  body{background:none;padding:0;display:block;min-height:0;gap:0}
+  .howto{display:none}
+  .zine{display:block}
+  .sheet{box-shadow:none;break-after:page;page-break-after:always}
+  .sheet:last-child{break-after:auto;page-break-after:auto}
+}
+
+.theme-chapbook .pg{--c-ink:#24252b;--c-paper:#f8f8f5;--c-accent:#33476e;--c-second:#7f907c;--c-on-accent:#f8f8f5;
+  background:#f8f8f5;color:#24252b;font-family:"EB Garamond",Garamond,"Iowan Old Style",Georgia,"Noto Naskh Arabic","Noto Serif JP",serif;font-size:calc(var(--u)*3.4*var(--scale,1));line-height:1.42;
+  font-variant-numeric:oldstyle-nums;padding:calc(var(--u)*11) calc(var(--u)*9.5) calc(var(--u)*11)}
+.theme-chapbook .pg-body{gap:1em}
+.theme-chapbook .pg-cover,.theme-chapbook .pg-back{text-align:center}
+.theme-chapbook .pg-cover::before{content:"";position:absolute;inset:calc(var(--u)*4.5);border:calc(var(--u)*.18) solid #33476e;opacity:.55}
+.theme-chapbook .pg-cover::after{content:"";position:absolute;inset:calc(var(--u)*5.6);border:calc(var(--u)*.1) solid #33476e;opacity:.4}
+.theme-chapbook .pg-invert{background:#33476e;color:#f8f8f5;--c-ink:#f8f8f5;--c-paper:#33476e;--c-accent:#f8f8f5}
+.theme-chapbook .pg-invert::before{border-color:#f8f8f5}
+.theme-chapbook .pg-mast{order:99;margin-top:auto;justify-content:center;flex-direction:column;align-items:center;gap:.3em;font-variant:small-caps;letter-spacing:.14em;font-size:.88em;text-transform:lowercase}
+.theme-chapbook .pg-mast span:first-child{font-style:italic;letter-spacing:.04em;text-transform:none;font-variant:normal}
+.theme-chapbook .b-heading{font-family:"Cormorant Garamond",Garamond,Georgia,serif;font-weight:400;font-style:italic;line-height:1.08;color:#33476e}
+.theme-chapbook .pg-invert .b-heading{color:#f8f8f5}
+.theme-chapbook .b-h1{font-size:2.7em;font-weight:400;letter-spacing:-.01em;text-align:center;padding-top:.6em}
+.theme-chapbook .b-h1::after{content:"❦";display:block;font-style:normal;font-size:.36em;margin-top:.7em;color:#7f907c}
+.theme-chapbook .b-h2{font-size:1.42em}
+.theme-chapbook .b-h2::after{content:"";display:block;width:2.2em;height:calc(var(--u)*.18);background:currentColor;margin-top:.45em;opacity:.6}
+.theme-chapbook .pg-align-center .b-h2::after,.theme-chapbook .pg-cover .b-h2::after,.theme-chapbook .pg-back .b-h2::after{margin-inline:auto}
+.theme-chapbook .pg-align-center .b-h2{text-align:center}
+.theme-chapbook .b-text p+p{margin-top:.9em}
+.theme-chapbook .b-text p:first-child::first-line{font-variant:small-caps;letter-spacing:.06em}
+.theme-chapbook .pg-cover .b-text p:first-child::first-line,.theme-chapbook .pg-back .b-text p:first-child::first-line{font-variant:normal;letter-spacing:0}
+.theme-chapbook .b-list li{padding-inline-start:1.1em}
+.theme-chapbook .b-list:not(.b-ordered) li::before{content:"·";color:#7f907c;font-weight:500}
+.theme-chapbook .b-ordered li::before{content:counter(n,lower-roman) ".";font-style:italic;color:#7f907c}
+.theme-chapbook .b-ordered li{padding-inline-start:1.8em}
+.theme-chapbook .b-quote{padding-inline:1.1em;font-style:italic}
+.theme-chapbook .b-quote blockquote{font-size:1.04em;line-height:1.45}
+.theme-chapbook .b-quote figcaption{margin-top:.55em;font-style:normal;font-variant:small-caps;letter-spacing:.12em;font-size:.86em;text-transform:lowercase;text-align:end}
+.theme-chapbook .b-quote figcaption::before{content:"— "}
+.theme-chapbook .b-frame{padding:calc(var(--u)*1.2);background:#fff;box-shadow:0 0 0 calc(var(--u)*.15) rgba(36,37,43,.25)}
+.theme-chapbook .b-frame img{filter:grayscale(.35) sepia(.08)}
+.theme-chapbook .b-image figcaption{font-style:italic;font-size:.82em;text-align:center}
+.theme-chapbook .b-shape{opacity:.9}
+.theme-chapbook .b-shape-text{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;font-size:1.3em}
+.theme-chapbook .pg-folio{left:0;right:0;text-align:center;bottom:calc(var(--u)*5.5);font-size:calc(var(--u)*2.6);font-style:italic;color:#7f907c;font-variant-numeric:oldstyle-nums}
+.theme-chapbook .pg-invert .pg-folio{color:#f8f8f5}
+
+</style>
+</head>
+<body>
+<div class="zine theme-chapbook"><style>.rv{--pw:74.25;--ph:105;--u-screen:min(5.4px,calc((100vw - 40px) / 74.25))}
+@media (min-width:720px){.rv{--u-screen:min(5.4px,calc((100vw - 96px) / 148.5))}}</style>
+<header class="rv-head"><h1 dir="auto">Small Hours</h1><p><span dir="auto">Chapbook No. 2</span> · <span dir="auto">Ines Marlowe</span></p></header>
+<div class="rv"><figure class="spread"><div class="spread-pages"><div class="rv-page"><section class="pg pg-cover pg-n1 pg-odd pg-align-center" data-page="1"><div class="pg-body"><p class="pg-mast"><span dir="auto">Chapbook No. 2</span><span dir="auto">Ines Marlowe</span></p><h2 class="b b-heading b-h1" dir="auto"><span class="w">Small</span> <span class="w">Hours</span></h2><div class="b b-text"><p dir="auto">seven poems written<br>between two and five<br>in the morning</p></div></div></section></div></div><figcaption>1 / 8</figcaption></figure>
+<figure class="spread"><div class="spread-pages"><div class="rv-page"><section class="pg pg-inside pg-n2 pg-even pg-align-top" data-page="2"><div class="pg-body"><h2 class="b b-heading b-h2" dir="auto"><span class="w">Kettle</span></h2><div class="b b-text"><p dir="auto">The kettle starts its long vowel<br>before I know I filled it.</p><p dir="auto">Two cups out of habit.<br>One of them goes back<br>on the shelf, unwashed,<br>never used.</p></div></div><span class="pg-folio" aria-hidden="true">2</span></section></div><div class="rv-page"><section class="pg pg-inside pg-n3 pg-odd pg-align-top" data-page="3"><div class="pg-body"><h2 class="b b-heading b-h2" dir="auto"><span class="w">Night</span> <span class="w">bus</span></h2><div class="b b-text"><p dir="auto">Upstairs, front seat,<br>the whole street comes at me<br>like a held breath.</p><p dir="auto">A man asleep with a cake box<br>on his knees. Somebody<br>is waiting up for that cake.</p></div></div><span class="pg-folio" aria-hidden="true">3</span></section></div></div><figcaption>2–3 / 8</figcaption></figure>
+<figure class="spread"><div class="spread-pages"><div class="rv-page"><section class="pg pg-inside pg-n4 pg-even pg-align-center pg-invert" data-page="4"><div class="pg-body"><div class="b b-shape b-shape-moon b-size-m b-color-accent"><svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M62 6a44 44 0 1 0 32 66A36 36 0 0 1 62 6z"/></svg></div><figure class="b b-quote"><blockquote dir="auto"><p dir="auto">The city sleeps in shifts.<br>Tonight it is my turn<br>to keep the lights on.</p></blockquote></figure></div><span class="pg-folio" aria-hidden="true">4</span></section></div><div class="rv-page"><section class="pg pg-inside pg-n5 pg-odd pg-align-top" data-page="5"><div class="pg-body"><h2 class="b b-heading b-h2" dir="auto"><span class="w">Inventory</span> <span class="w">of</span> <span class="w">the</span> <span class="w">windowsill</span></h2><ul class="b b-list"><li dir="auto">a basil plant, mostly stalk</li><li dir="auto">a postcard of a lake I have not seen</li><li dir="auto">three keys to doors I no longer have</li><li dir="auto">the moth, who stays</li></ul></div><span class="pg-folio" aria-hidden="true">5</span></section></div></div><figcaption>4–5 / 8</figcaption></figure>
+<figure class="spread"><div class="spread-pages"><div class="rv-page"><section class="pg pg-inside pg-n6 pg-even pg-align-top" data-page="6"><div class="pg-body"><h2 class="b b-heading b-h2" dir="auto"><span class="w">Letter</span> <span class="w">not</span> <span class="w">sent</span></h2><div class="b b-text"><p dir="auto">I wrote you a page about the rain<br>and it turned into a page<br>about your coat,<br>the green one,<br>the one you left on the hook<br>so there would be<br>a reason to come back.</p></div></div><span class="pg-folio" aria-hidden="true">6</span></section></div><div class="rv-page"><section class="pg pg-inside pg-n7 pg-odd pg-align-top" data-page="7"><div class="pg-body"><h2 class="b b-heading b-h2" dir="auto"><span class="w">Five</span> <span class="w">a.m.</span></h2><div class="b b-text"><p dir="auto">The baker downstairs<br>opens the oven and the whole house<br>rises a little.</p><p dir="auto">I put the pen down.<br>The birds take over<br>the night shift&#39;s last report.</p></div></div><span class="pg-folio" aria-hidden="true">7</span></section></div></div><figcaption>6–7 / 8</figcaption></figure>
+<figure class="spread"><div class="spread-pages"><div class="rv-page"><section class="pg pg-back pg-n8 pg-even pg-align-bottom" data-page="8"><div class="pg-body"><div class="b b-shape b-shape-spiral b-size-s b-color-second"><svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M50 50c0-4 6-4 6 0 0 8-12 8-12 0 0-12 18-12 18 0 0 16-24 16-24 0 0-20 30-20 30 0 0 24-36 24-36 0 0-28 42-28 42 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></div><div class="b b-text"><p dir="auto">Small Hours was written in a rented room above a bakery.</p><p dir="auto">Printed on one sheet of paper. Fold it, cut it once, keep it in a coat pocket.</p></div></div></section></div></div><figcaption>8 / 8</figcaption></figure></div></div>
+<script>(function(){function over(b){var k=b.children,lo=1e9,hi=-1e9;for(var i=0;i<k.length;i++){lo=Math.min(lo,k[i].offsetTop);hi=Math.max(hi,k[i].offsetTop+k[i].offsetHeight);}return k.length>0&&hi-lo>b.clientHeight+1;}
+function fit(){var bad=0;document.querySelectorAll('.pg').forEach(function(p){var b=p.querySelector('.pg-body');var s=1;p.style.setProperty('--scale','1');while(over(b)&&s>0.5){s=Math.round((s-0.03)*100)/100;p.style.setProperty('--scale',String(s));}p.setAttribute('data-scale',String(s));if(over(b))bad++;});document.documentElement.setAttribute('data-fit',bad?'overflow':'ok');}
+var t;fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fit,120);});})();</script>
+</body>
+</html>

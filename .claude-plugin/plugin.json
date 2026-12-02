@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "zine-md",
+  "displayName": "Zine",
+  "version": "0.1.0",
+  "description": "Write eight pages of anything, print one sheet, fold it into a zine. One HTML file, print-ready, with themes. Install: /plugin marketplace add isatimur/zine-md.",
+  "author": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "homepage": "https://isatimur.github.io/zine-md/",
+  "repository": "https://github.com/isatimur/zine-md",
+  "license": "MIT",
+  "keywords": ["zine", "booklet", "print", "html", "pdf", "agent-skill", "claude-code", "claude-skill"]
+}

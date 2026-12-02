@@ -1,0 +1,70 @@
+{
+  "$schema": "../schema/zine-md.schema.json",
+  "title": "Comer em Vila Serena",
+  "author": "Associação de Moradores de Vila Serena",
+  "issue": "Mapa n.º 1",
+  "theme": "riso",
+  "paper": "a4",
+  "lang": "pt-PT",
+  "pages": [
+    {
+      "blocks": [
+        { "type": "heading", "level": 1, "text": "Comer em Vila Serena" },
+        { "type": "text", "text": "Um mapa de bolso para quem tem fome e pouca pressa. Seis sítios, escolhidos pelos vizinhos." },
+        { "type": "shape", "shape": "pin", "size": "l", "color": "second", "tilt": -8 }
+      ]
+    },
+    {
+      "blocks": [
+        { "type": "heading", "text": "O mapa" },
+        { "type": "image", "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 150'><rect width='200' height='150' fill='white'/><path d='M-5 118 C40 104 70 136 120 120 S180 92 205 98' fill='none' stroke='black' stroke-opacity='.22' stroke-width='12'/><g stroke='black' stroke-width='3.2' fill='none' stroke-linecap='round'><path d='M8 22 L192 34'/><path d='M34 4 L52 146'/><path d='M122 4 L108 108'/><path d='M4 70 L196 62'/><path d='M152 34 L176 104'/></g><g font-family='monospace' font-size='10' font-weight='bold' text-anchor='middle'><circle cx='42' cy='26' r='8.5'/><text x='42' y='29.5' fill='white'>1</text><circle cx='116' cy='48' r='8.5'/><text x='116' y='51.5' fill='white'>2</text><circle cx='80' cy='66' r='8.5'/><text x='80' y='69.5' fill='white'>3</text><circle cx='164' cy='64' r='8.5'/><text x='164' y='67.5' fill='white'>4</text><circle cx='48' cy='98' r='8.5'/><text x='48' y='101.5' fill='white'>5</text><circle cx='112' cy='92' r='8.5'/><text x='112' y='95.5' fill='white'>6</text></g><g font-family='monospace' font-size='6.5' fill='black'><text x='60' y='17'>R. DAS AMORAS</text><text x='130' y='59'>AV. DO LARGO</text><text x='140' y='134'>RIBEIRA</text></g></svg>", "alt": "Mapa desenhado de Vila Serena com seis pontos numerados, quatro ruas e a ribeira em baixo", "caption": "Seis paragens, nenhuma a mais de dez minutos a pé." }
+      ]
+    },
+    {
+      "blocks": [
+        { "type": "heading", "text": "1 · Tasca da Dona Lurdes" },
+        { "type": "text", "text": "Prato do dia escrito a giz. Às quintas há bacalhau à Brás e fila à porta." },
+        { "type": "heading", "text": "2 · Padaria Flor do Trigo" },
+        { "type": "text", "text": "Pão de mistura ainda quente às sete da manhã. Leve saco de pano." }
+      ]
+    },
+    {
+      "invert": true,
+      "align": "center",
+      "blocks": [
+        { "type": "quote", "text": "Aqui ninguém come sozinho. Se a mesa está cheia, chega-se para lá.", "by": "dito à porta da tasca" },
+        { "type": "shape", "shape": "burst", "size": "m", "color": "accent", "text": "Fome!", "tilt": 10 }
+      ]
+    },
+    {
+      "blocks": [
+        { "type": "heading", "text": "3 · Mercado do Largo" },
+        { "type": "text", "text": "Fruta da época, queijo da serra e uma banca de flores. Sábado de manhã é o melhor dia." },
+        { "type": "heading", "text": "4 · Café Andorinha" },
+        { "type": "text", "text": "Esplanada ao sol da tarde. Peça uma bica e um pastel de feijão." }
+      ]
+    },
+    {
+      "blocks": [
+        { "type": "heading", "text": "5 · Churrasqueira O Brasido" },
+        { "type": "text", "text": "Frango no carvão para levar. Ligue antes ao domingo." },
+        { "type": "heading", "text": "6 · Gelataria Ribeira" },
+        { "type": "text", "text": "Gelado de limão e manjericão, junto à água. Fecha no inverno." }
+      ]
+    },
+    {
+      "blocks": [
+        { "type": "heading", "text": "Regras da casa" },
+        { "type": "list", "ordered": true, "items": ["Cumprimente quem está ao balcão.", "Pague em dinheiro nos sítios pequenos.", "Devolva o copo da esplanada.", "Conte a um vizinho o que provou."] }
+      ]
+    },
+    {
+      "align": "bottom",
+      "blocks": [
+        { "type": "shape", "shape": "flower", "size": "m", "color": "accent" },
+        { "type": "text", "text": "Feito à mão pelos moradores de Vila Serena. Imprima, dobre, corte uma vez e passe a outra pessoa." },
+        { "type": "heading", "text": "Bom apetite." }
+      ]
+    }
+  ]
+}

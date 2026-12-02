@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Zine social preview</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&amp;family=Atkinson+Hyperlegible:wght@400&amp;family=Courier+Prime:wght@700&amp;display=swap">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1280px; height: 640px; overflow: hidden; }
+  body {
+    position: relative; color: #fbfaf6; font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+    background-color: #1c4a3b;
+    background-image:
+      linear-gradient(rgba(255,255,255,.16) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.16) 1px, transparent 1px),
+      linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
+    background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px; background-position: -1px -1px;
+  }
+  .copy { position: absolute; left: 72px; top: 0; bottom: 0; width: 470px; display: flex; flex-direction: column; justify-content: center; gap: 22px; }
+  .name { font: 700 22px/1 "Courier Prime", monospace; letter-spacing: .14em; text-transform: uppercase; color: #ffe14d; }
+  h1 { font: 800 76px/.95 "Unbounded", "Arial Black", sans-serif; letter-spacing: -.04em; }
+  h1 span { position: relative; display: inline-block; }
+  h1 span::after { content: ""; position: absolute; left: -2%; right: -2%; top: 54%; border-top: 5px dashed #ff2d87; transform: rotate(-2deg); }
+  p { font-size: 27px; line-height: 1.35; color: #e6eee9; }
+  .sheet { position: absolute; left: 560px; top: 70px; width: 680px; transform: rotate(-3deg); box-shadow: 0 2px 3px rgba(0,0,0,.3), 0 30px 60px rgba(0,0,0,.4); }
+  .cover { position: absolute; right: 40px; bottom: 34px; width: 190px; transform: rotate(7deg); box-shadow: 0 2px 3px rgba(0,0,0,.3), 0 24px 48px rgba(0,0,0,.45); }
+</style>
+</head>
+<body>
+  <div class="copy">
+    <div class="name">zine-md</div>
+    <h1>Eight pages. One sheet. <span>One cut.</span></h1>
+    <p>Write eight pages of anything, print one sheet, fold it into a zine.</p>
+  </div>
+  <img class="sheet" src="../../site/shots/comic.jpg" alt="">
+  <img class="cover" src="../../site/shots/cover-pond-detectives.jpg" alt="">
+</body>
+</html>

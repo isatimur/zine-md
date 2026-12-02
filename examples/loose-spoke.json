@@ -1,0 +1,123 @@
+{
+  "$schema": "../schema/zine-md.schema.json",
+  "title": "Fix Your Own Bike",
+  "author": "The Loose Spoke Collective",
+  "issue": "Issue #4",
+  "theme": "punk",
+  "paper": "a4",
+  "layout": "booklet",
+  "lang": "en",
+  "pages": [
+    {
+      "blocks": [
+        { "type": "heading", "level": 1, "text": "Fix your own bike" },
+        { "type": "shape", "shape": "wheel", "size": "l", "color": "ink", "tilt": 8 },
+        { "type": "heading", "text": "No shop. No fear. Just grease." }
+      ]
+    },
+    {
+      "blocks": [
+        { "type": "heading", "text": "What's inside" },
+        { "type": "list", "ordered": true, "items": ["The toolkit", "Know your bike", "Fix a flat", "Brakes that bite", "A happy chain", "The ABC check", "Come to the workshop"] }
+      ]
+    },
+    {
+      "align": "center",
+      "blocks": [
+        { "type": "shape", "shape": "wheel", "size": "m", "color": "ink", "tilt": -10 },
+        { "type": "heading", "text": "Why bother?" },
+        { "type": "text", "text": "Most bike problems are small. A flat tyre, a loose brake, a dry chain. You can fix all of them on the pavement with a few cheap tools.\n\nEvery fix you learn is a ride you do not miss." }
+      ]
+    },
+    {
+      "blocks": [
+        { "type": "heading", "text": "The toolkit" },
+        { "type": "list", "items": ["Two tyre levers", "A mini pump that fits your valve", "A patch kit or a spare tube", "Allen keys: 4, 5 and 6 mm", "An old rag", "Chain oil"] },
+        { "type": "shape", "shape": "scissors", "size": "l", "color": "ink", "tilt": -14 }
+      ]
+    },
+    {
+      "blocks": [
+        { "type": "heading", "text": "Know your bike" },
+        { "type": "image", "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 140'><rect width='220' height='140' fill='white'/><g fill='none' stroke='black' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'><circle cx='52' cy='94' r='36'/><circle cx='168' cy='94' r='36'/><path d='M52 94 L92 94 L138 46 L80 46 Z'/><path d='M92 94 L74 30'/><path d='M138 46 L168 94'/><path d='M132 26 L138 46'/><path d='M64 30 L86 30'/><path d='M124 24 L146 22'/></g><circle cx='92' cy='94' r='9' fill='none' stroke='black' stroke-width='3'/><g font-family='monospace' font-size='11' font-weight='bold' text-anchor='middle'><circle cx='75' cy='14' r='9'/><text x='75' y='18' fill='white'>1</text><circle cx='150' cy='10' r='9'/><text x='150' y='14' fill='white'>2</text><circle cx='112' cy='118' r='9'/><text x='112' y='122' fill='white'>3</text><circle cx='14' cy='60' r='9'/><text x='14' y='64' fill='white'>4</text></g></svg>", "alt": "Line drawing of a bike with four numbered parts: saddle, handlebars, chainring and tyre", "caption": "1 saddle · 2 bars · 3 chain · 4 tyre" }
+      ]
+    },
+    {
+      "invert": true,
+      "align": "center",
+      "blocks": [
+        { "type": "quote", "text": "A bike you can fix is a bike you can trust.", "by": "painted on the workshop wall" }
+      ]
+    },
+    {
+      "blocks": [
+        { "type": "heading", "text": "Fix a flat: part one" },
+        { "type": "list", "ordered": true, "items": ["Open the brake and take the wheel out.", "Let out any air left in the tube.", "Hook a tyre lever under the tyre edge. Clip it to a spoke.", "Slide the second lever round until one side is off.", "Pull the tube out, valve last."] }
+      ]
+    },
+    {
+      "blocks": [
+        { "type": "heading", "text": "Fix a flat: part two" },
+        { "type": "list", "ordered": true, "items": ["Pump a little air in and listen for the hole.", "Run your fingers inside the tyre. Pull out the thorn or glass.", "Patch the hole, or fit the spare tube.", "Push the tyre back on with your thumbs, not the levers.", "Pump it hard. Wheel in. Brake closed."] }
+      ]
+    },
+    {
+      "align": "center",
+      "blocks": [
+        { "type": "heading", "text": "Brakes that bite" },
+        { "type": "text", "text": "Squeeze the lever. It should stop before it touches the bar.\n\nToo loose? Turn the barrel adjuster next to the lever out, one turn at a time. Pads worn past the line? Replace them." }
+      ]
+    },
+    {
+      "blocks": [
+        { "type": "heading", "text": "Brake pads" },
+        { "type": "list", "items": ["Pads hit the rim, never the tyre.", "Front edge touches first: toe-in.", "Wipe the rims clean with a dry rag.", "Squealing? Sand the pad face lightly."] },
+        { "type": "shape", "shape": "bolt", "size": "l", "color": "accent", "tilt": 12 }
+      ]
+    },
+    {
+      "align": "bottom",
+      "blocks": [
+        { "type": "shape", "shape": "spiral", "size": "l", "color": "ink", "tilt": 8 },
+        { "type": "heading", "text": "A happy chain" },
+        { "type": "text", "text": "A dry chain squeaks. A dirty chain grinds.\n\nWipe it with a rag while you turn the pedals backwards. Put one drop of oil on each roller. Wait a minute. Wipe off what is left on the outside." }
+      ]
+    },
+    {
+      "blocks": [
+        { "type": "heading", "text": "Chain off?" },
+        { "type": "list", "ordered": true, "items": ["Shift to the smallest rear cog.", "Push the rear derailleur forward to make slack.", "Lay the chain on the bottom teeth of the front ring.", "Turn the pedals slowly. It climbs back on."] },
+        { "type": "shape", "shape": "burst", "size": "l", "color": "accent", "text": "Easy!", "tilt": -10 }
+      ]
+    },
+    {
+      "blocks": [
+        { "type": "heading", "text": "The ABC check" },
+        { "type": "list", "items": ["A is for air: squeeze the tyres.", "B is for brakes: both levers, both wheels.", "C is for chain: clean, oiled, quiet.", "Quick: are the wheel levers closed?", "Check: is the bar tight?"] }
+      ]
+    },
+    {
+      "align": "center",
+      "blocks": [
+        { "type": "heading", "text": "Do it every week" },
+        { "type": "text", "text": "The ABC check takes one minute. Do it before the Monday ride and you will fix most problems before they start." },
+        { "type": "shape", "shape": "star", "size": "l", "color": "second", "tilt": 14 }
+      ]
+    },
+    {
+      "align": "center",
+      "blocks": [
+        { "type": "shape", "shape": "pin", "size": "m", "color": "second", "tilt": 6 },
+        { "type": "heading", "text": "Come to the workshop" },
+        { "type": "text", "text": "Open workshop every Saturday, 10:00 to 14:00, in the yard behind the old cinema on Tannery Lane.\n\nBring your bike. Use our stands and tools. Pay what you can." }
+      ]
+    },
+    {
+      "align": "center",
+      "blocks": [
+        { "type": "shape", "shape": "heart", "size": "l", "color": "second", "tilt": -6 },
+        { "type": "heading", "text": "Copy this zine. Pass it on. Ride on." }
+      ]
+    }
+  ]
+}

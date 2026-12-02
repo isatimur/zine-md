@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pond Detectives</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500..700&amp;family=Alegreya:ital,wght@0,400;0,500;1,400&amp;family=Alegreya+Sans+SC:wght@500;700&amp;display=swap">
+<style>
+@page{size:297mm 210mm;margin:0}
+:root{--page-w:297mm;--page-h:210mm}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#d6d6d2;min-height:100vh;display:flex;flex-direction:column;align-items:center;gap:28px;padding:28px 16px 48px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#1d1d1f}
+.howto{max-width:980px;font-size:14px;line-height:1.5;color:#33343a;text-align:center}
+.howto b{color:#111}
+.howto a{color:inherit}
+.zine{display:flex;flex-direction:column;align-items:center;gap:28px}
+.sheet{position:relative;flex:none;width:var(--sw);height:var(--sh);background:#fff;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.1),0 18px 40px rgba(0,0,0,.18)}
+.slot{position:absolute;overflow:hidden}
+.slot-r180{transform:rotate(180deg)}
+.guides{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.sheet-mark{position:absolute;top:1.6mm;left:50%;transform:translateX(-50%);font:600 5.5pt/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#8a8a8a;background:rgba(255,255,255,.85);padding:.6mm 1.4mm;border-radius:.6mm;white-space:nowrap}
+.pg{position:relative;width:100%;height:100%;overflow:hidden;display:flex;flex-direction:column;
+  font-size:calc(var(--u) * 3.15 * var(--scale, 1));line-height:1.36;overflow-wrap:anywhere;hyphens:auto}
+.pg-body{position:relative;z-index:1;flex:1 1 auto;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:.8em}
+.pg-cover.pg-align-top .pg-body{justify-content:space-between}
+.pg-align-center .pg-body{justify-content:center}
+.pg-align-bottom .pg-body{justify-content:flex-end}
+.b{flex:none;min-width:0;position:relative}
+.b-text p+p{margin-top:.6em}
+.b-list{list-style:none}
+.b-list li{position:relative;padding-inline-start:1.3em}
+.b-list li+li{margin-top:.25em}
+.b-list li::before{position:absolute;inset-inline-start:0}
+.b-ordered{counter-reset:n}
+.b-ordered li{counter-increment:n}
+.b-ordered li::before{content:counter(n)}
+.pg-mast{display:flex;justify-content:space-between;gap:1em;flex-wrap:wrap}
+.b-color-accent{color:var(--c-accent)}.b-color-ink{color:var(--c-ink)}.b-color-second{color:var(--c-second)}
+.b-color-accent .b-shape-text,.b-color-second .b-shape-text{color:var(--c-on-accent,var(--c-ink))}
+.b-color-ink .b-shape-text{color:var(--c-paper)}
+.b-shape svg{--shape-vein:var(--c-paper)}
+.b-quote blockquote p+p{margin-top:.5em}
+.b-image{flex:1 1 0;min-height:calc(var(--u) * 16);display:flex;flex-direction:column;gap:.4em;transform:rotate(var(--tilt,var(--tilt-default,0deg)))}
+.b-frame{flex:1 1 0;min-height:0;position:relative;overflow:hidden}
+.b-frame img{display:block;width:100%;height:100%;object-fit:cover}
+.b-fit-contain{flex:0 1 auto;min-height:0}
+.b-fit-contain .b-frame{flex:0 1 auto}
+.b-fit-contain .b-frame img{height:auto;max-height:calc(var(--u) * 50);object-fit:contain}
+.b-heading{hyphens:manual}
+.b-missing{display:grid;place-items:center;border:1px dashed currentColor;font-size:.8em;opacity:.7;padding:.5em;text-align:center}
+.b-shape{display:grid;place-items:center;align-self:center;transform:rotate(var(--tilt,var(--tilt-default,0deg)))}
+.b-shape svg{grid-area:1/1;display:block;height:calc(var(--u) * var(--sz));width:auto;overflow:visible}
+.b-size-s{--sz:11}.b-size-m{--sz:20}.b-size-l{--sz:32}
+.b-shape-text{grid-area:1/1;position:relative;z-index:1;max-width:calc(var(--u) * var(--sz) * .8);text-align:center;line-height:1.05;font-weight:700}
+.pg-folio{position:absolute;z-index:2;bottom:calc(var(--u) * 3);font-size:calc(var(--u) * 2.3);line-height:1}
+.pg-even .pg-folio{inset-inline-start:calc(var(--u) * 4)}
+.pg-odd .pg-folio{inset-inline-end:calc(var(--u) * 4)}
+.rv-head{text-align:center;max-width:640px}
+.rv-head h1{font-size:22px;line-height:1.2}
+.rv-head p{font-size:14px;color:#55565c;margin-top:4px}
+.rv{display:flex;flex-direction:column;align-items:center;gap:36px;--u:var(--u-screen)}
+.spread{display:flex;flex-direction:column;align-items:center;gap:10px}
+.spread-pages{display:flex;justify-content:center;box-shadow:0 1px 2px rgba(0,0,0,.1),0 18px 40px rgba(0,0,0,.18)}
+.spread figcaption{font-size:12px;color:#5d5e64;letter-spacing:.08em}
+.rv-page{flex:none;width:calc(var(--pw) * var(--u));height:calc(var(--ph) * var(--u));position:relative;overflow:hidden}
+.preview-row{display:flex;flex-wrap:wrap;gap:36px;justify-content:center;align-items:flex-start}
+.preview{display:flex;flex-direction:column;align-items:center;gap:14px}
+.preview .spread-pages{box-shadow:0 1px 2px rgba(0,0,0,.1),0 12px 28px rgba(0,0,0,.16)}
+.preview>figcaption{font:500 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1d1d1f}
+.preview>figcaption span{color:#5f6066;font-weight:400}
+@media (max-width:719px){.spread-pages{flex-direction:column}}
+@media print{
+  html,body{width:var(--page-w);height:var(--page-h)}
+  body{background:none;padding:0;display:block;min-height:0;gap:0}
+  .howto{display:none}
+  .zine{display:block}
+  .sheet{box-shadow:none;break-after:page;page-break-after:always}
+  .sheet:last-child{break-after:auto;page-break-after:auto}
+}
+
+.theme-field .pg{--c-ink:#22301e;--c-paper:#f4f6ee;--c-accent:#4c7a3a;--c-second:#d29a26;--c-on-accent:#fff;
+  background-color:#f4f6ee;color:#22301e;font-family:Alegreya,"Iowan Old Style",Georgia,"Noto Naskh Arabic","Noto Serif JP",serif;font-size:calc(var(--u)*3.3*var(--scale,1));line-height:1.38;
+  background-image:linear-gradient(rgba(86,128,104,.2) calc(var(--u)*.16),transparent calc(var(--u)*.16)),linear-gradient(90deg,rgba(86,128,104,.2) calc(var(--u)*.16),transparent calc(var(--u)*.16));background-size:calc(var(--u)*4) calc(var(--u)*4);background-position:calc(var(--u)*-.1) calc(var(--u)*-.1);
+  padding:calc(var(--u)*7) calc(var(--u)*6.4) calc(var(--u)*9)}
+.theme-field .pg-inside::before{content:"";position:absolute;top:0;bottom:0;inset-inline-start:calc(var(--u)*3.6);width:calc(var(--u)*.3);background:rgba(210,154,38,.55)}
+.theme-field .pg-cover,.theme-field .pg-back{background-color:#c9ad83;background-image:radial-gradient(rgba(90,60,20,.18) calc(var(--u)*.15),transparent calc(var(--u)*.3)),radial-gradient(rgba(255,255,255,.18) calc(var(--u)*.12),transparent calc(var(--u)*.25));background-size:calc(var(--u)*2.3) calc(var(--u)*2.9),calc(var(--u)*3.1) calc(var(--u)*2.1);background-position:0 0,calc(var(--u)*1.1) calc(var(--u)*.7)}
+.theme-field .pg-cover::after,.theme-field .pg-back::after{content:"";position:absolute;left:0;right:0;bottom:calc(var(--u)*6);height:calc(var(--u)*1.6);background:#4c7a3a;opacity:.9}
+.theme-field .pg-invert{background-color:#22301e;color:#f4f6ee;--c-ink:#f4f6ee;--c-paper:#22301e;background-image:linear-gradient(rgba(244,246,238,.08) calc(var(--u)*.16),transparent calc(var(--u)*.16)),linear-gradient(90deg,rgba(244,246,238,.08) calc(var(--u)*.16),transparent calc(var(--u)*.16))}
+.theme-field .pg-mast{font-family:"Alegreya Sans SC",Arial,sans-serif;font-weight:700;font-size:.8em;letter-spacing:.12em;color:#22301e}
+.theme-field .pg-mast span{border:calc(var(--u)*.3) solid #22301e;padding:.15em .5em;border-radius:calc(var(--u)*.6)}
+.theme-field .b-heading{font-family:Caveat,"Bradley Hand","Segoe Print",cursive;font-weight:700;line-height:.98;color:#4c7a3a}
+.theme-field .b-h1{font-size:3.3em;color:#22301e;background:#f4f6ee;padding:.28em .4em .32em;border-radius:calc(var(--u)*1);box-shadow:inset 0 0 0 calc(var(--u)*.35) #22301e,inset 0 0 0 calc(var(--u)*1.2) #f4f6ee,inset 0 0 0 calc(var(--u)*1.45) #4c7a3a,0 calc(var(--u)*.6) calc(var(--u)*1.2) rgba(40,30,10,.25);transform:rotate(-1.5deg);text-align:center}
+.theme-field .b-h2{font-size:1.95em;text-decoration:underline wavy #d29a26;text-decoration-thickness:calc(var(--u)*.3);text-underline-offset:.16em}
+.theme-field .pg-invert .b-heading{color:#b9d79e}
+.theme-field .b-text p+p{margin-top:.55em}
+.theme-field .b-list li{padding-inline-start:1.5em}
+.theme-field .b-list:not(.b-ordered) li::before{content:"";top:.22em;width:.82em;height:.82em;border:calc(var(--u)*.3) solid currentColor;border-radius:calc(var(--u)*.3)}
+.theme-field .b-ordered li::before{content:counter(n) ".";font-family:Caveat,cursive;font-weight:700;font-size:1.25em;line-height:1;color:#4c7a3a}
+.theme-field .b-quote{background:#fffdf5;color:#22301e;border:calc(var(--u)*.3) solid #22301e;border-radius:calc(var(--u)*1.2);padding:.7em .8em .6em 2.2em;box-shadow:calc(var(--u)*.5) calc(var(--u)*.6) 0 rgba(34,48,30,.18)}
+.theme-field .b-quote::before{content:"";position:absolute;inset-inline-start:.75em;top:50%;width:.7em;height:.7em;margin-top:-.35em;border-radius:50%;border:calc(var(--u)*.3) solid #22301e;background:#f4f6ee}
+.theme-field .b-quote blockquote{font-style:italic;line-height:1.32}
+.theme-field .b-quote figcaption{margin-top:.4em;padding-top:.35em;border-top:calc(var(--u)*.2) dashed #22301e;font-family:"Alegreya Sans SC",Arial,sans-serif;font-weight:500;font-size:.8em;letter-spacing:.08em}
+.theme-field .b-image{--tilt-default:1.2deg}
+.theme-field .b-frame{background:#fff;padding:calc(var(--u)*1.2) calc(var(--u)*1.2) calc(var(--u)*1.2);box-shadow:0 calc(var(--u)*.5) calc(var(--u)*1.2) rgba(34,48,30,.28)}
+.theme-field .b-frame::before,.theme-field .b-frame::after{content:"";position:absolute;z-index:1;width:calc(var(--u)*9);height:calc(var(--u)*3);background:rgba(232,220,170,.82);top:calc(var(--u)*-.6)}
+.theme-field .b-frame::before{left:calc(var(--u)*-2.4);transform:rotate(-38deg)}
+.theme-field .b-frame::after{right:calc(var(--u)*-2.4);transform:rotate(38deg)}
+.theme-field .b-image figcaption{font-family:Caveat,cursive;font-weight:600;font-size:1.25em;line-height:1;text-align:center;color:#4c7a3a}
+.theme-field .b-shape-text{font-family:Caveat,cursive;font-weight:700;font-size:1.5em}
+.theme-field .pg-folio{font-family:Caveat,cursive;font-weight:700;font-size:calc(var(--u)*3.6);color:#4c7a3a;bottom:calc(var(--u)*2.6)}
+.theme-field .pg-invert .pg-folio{color:#b9d79e}
+
+</style>
+</head>
+<body>
+<p class="howto"><b>Print on one A4 sheet, landscape.</b> Margins: none. Background graphics: on. Scale: 100%. The top row prints upside down; that is right. Fold on the dashed lines and cut only the solid line in the middle. <a href="https://isatimur.github.io/zine-md/#fold">How to fold</a>.</p><div class="zine theme-field"><div class="sheet sheet-mini" style="--sw:297mm;--sh:210mm"><div class="slot slot-r180" data-slot="0-0" data-page="5" style="left:0mm;top:0mm;width:74.25mm;height:105mm;--u:1mm"><section class="pg pg-inside pg-n5 pg-odd pg-align-top" data-page="5"><div class="pg-body"><h2 class="b b-heading b-h2" dir="auto"><span class="w">Detective</span> <span class="w">notes</span></h2><figure class="b b-quote"><blockquote dir="auto"><p dir="auto">Draw the strangest creature you found. How many legs does it have?</p></blockquote><figcaption dir="auto">Specimen no. 1</figcaption></figure><div class="b b-shape b-shape-eye b-size-s b-color-second"><svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M2 50C22 20 78 20 98 50 78 80 22 80 2 50z"/><circle cx="50" cy="50" r="18" fill="var(--shape-vein,#fff)"/><circle cx="50" cy="50" r="9"/></svg></div></div><span class="pg-folio" aria-hidden="true">5</span></section></div><div class="slot slot-r180" data-slot="0-1" data-page="4" style="left:74.25mm;top:0mm;width:74.25mm;height:105mm;--u:1mm"><section class="pg pg-inside pg-n4 pg-even pg-align-top" data-page="4"><div class="pg-body"><h2 class="b b-heading b-h2" dir="auto"><span class="w">Spot</span> <span class="w">it!</span></h2><ul class="b b-list"><li dir="auto">Pond skater (walks on water)</li><li dir="auto">Water boatman (swims upside down)</li><li dir="auto">Snail with a spiral shell</li><li dir="auto">Tadpole, or a froglet with legs</li><li dir="auto">Damselfly resting on a reed</li></ul></div><span class="pg-folio" aria-hidden="true">4</span></section></div><div class="slot slot-r180" data-slot="0-2" data-page="3" style="left:148.5mm;top:0mm;width:74.25mm;height:105mm;--u:1mm"><section class="pg pg-inside pg-n3 pg-odd pg-align-top" data-page="3"><div class="pg-body"><h2 class="b b-heading b-h2" dir="auto"><span class="w">How</span> <span class="w">to</span> <span class="w">pond</span> <span class="w">dip</span></h2><ol class="b b-list b-ordered"><li dir="auto">Fill the tray with pond water.</li><li dir="auto">Sweep the net slowly in a figure of eight.</li><li dir="auto">Turn the net out into the tray.</li><li dir="auto">Look closely. Count. Draw.</li><li dir="auto">Pour everything gently back.</li></ol></div><span class="pg-folio" aria-hidden="true">3</span></section></div><div class="slot slot-r180" data-slot="0-3" data-page="2" style="left:222.75mm;top:0mm;width:74.25mm;height:105mm;--u:1mm"><section class="pg pg-inside pg-n2 pg-even pg-align-top" data-page="2"><div class="pg-body"><h2 class="b b-heading b-h2" dir="auto"><span class="w">Before</span> <span class="w">you</span> <span class="w">go</span></h2><ul class="b b-list"><li dir="auto">Bring a grown-up.</li><li dir="auto">Wear boots you can get muddy.</li><li dir="auto">Pack a white tray, a net and a jar.</li><li dir="auto">Stay on the bank. Never lean far over.</li></ul></div><span class="pg-folio" aria-hidden="true">2</span></section></div><div class="slot" data-slot="1-0" data-page="6" style="left:0mm;top:105mm;width:74.25mm;height:105mm;--u:1mm"><section class="pg pg-inside pg-n6 pg-even pg-align-center pg-invert" data-page="6"><div class="pg-body"><h2 class="b b-heading b-h2" dir="auto"><span class="w">Did</span> <span class="w">you</span> <span class="w">know?</span></h2><div class="b b-text"><p dir="auto">A dragonfly spends most of its life under water as a nymph. It climbs up a reed, splits its skin, and flies away.</p></div><div class="b b-shape b-shape-sun b-size-s b-color-second"><svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><circle cx="50" cy="50" r="22"/><line x1="81" y1="50" x2="96" y2="50" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><line x1="76.85" y1="65.5" x2="89.84" y2="73" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><line x1="65.5" y1="76.85" x2="73" y2="89.84" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="81" x2="50" y2="96" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><line x1="34.5" y1="76.85" x2="27" y2="89.84" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><line x1="23.15" y1="65.5" x2="10.16" y2="73" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><line x1="19" y1="50" x2="4" y2="50" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><line x1="23.15" y1="34.5" x2="10.16" y2="27" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><line x1="34.5" y1="23.15" x2="27" y2="10.16" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="19" x2="50" y2="4" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><line x1="65.5" y1="23.15" x2="73" y2="10.16" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><line x1="76.85" y1="34.5" x2="89.84" y2="27" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg></div></div><span class="pg-folio" aria-hidden="true">6</span></section></div><div class="slot" data-slot="1-1" data-page="7" style="left:74.25mm;top:105mm;width:74.25mm;height:105mm;--u:1mm"><section class="pg pg-inside pg-n7 pg-odd pg-align-top" data-page="7"><div class="pg-body"><h2 class="b b-heading b-h2" dir="auto"><span class="w">My</span> <span class="w">pond</span> <span class="w">day</span></h2><div class="b b-text"><p dir="auto">Date: __________</p><p dir="auto">Weather: __________</p><p dir="auto">Best find: __________</p><p dir="auto">I counted ______ creatures.</p></div></div><span class="pg-folio" aria-hidden="true">7</span></section></div><div class="slot" data-slot="1-2" data-page="8" style="left:148.5mm;top:105mm;width:74.25mm;height:105mm;--u:1mm"><section class="pg pg-back pg-n8 pg-even pg-align-bottom" data-page="8"><div class="pg-body"><div class="b b-shape b-shape-drop b-size-m b-color-accent"><svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M50 4C38 26 18 44 18 64a32 32 0 0 0 64 0C82 44 62 26 50 4z"/></svg></div><div class="b b-text"><p dir="auto">Ponds are homes. Leave every creature where you found it, and wash your hands when you get back.</p></div><h2 class="b b-heading b-h2" dir="auto"><span class="w">Happy</span> <span class="w">dipping!</span></h2></div></section></div><div class="slot" data-slot="1-3" data-page="1" style="left:222.75mm;top:105mm;width:74.25mm;height:105mm;--u:1mm"><section class="pg pg-cover pg-n1 pg-odd pg-align-center" data-page="1"><div class="pg-body"><p class="pg-mast"><span dir="auto">Field book 3</span><span dir="auto">Hazel Lane Nature Club</span></p><h2 class="b b-heading b-h1" dir="auto"><span class="w">Pond</span> <span class="w">Detectives</span></h2><div class="b b-shape b-shape-leaf b-size-m b-color-accent" style="--tilt:-12deg"><svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M8 92C8 40 40 8 94 6c0 52-30 86-80 86z"/><path d="M16 84 66 34" fill="none" stroke="var(--shape-vein,#fff)" stroke-width="3" stroke-linecap="round"/></svg></div><div class="b b-text"><p dir="auto">This field book belongs to:</p><p dir="auto">____________________</p></div></div></section></div><svg class="guides" viewBox="0 0 297 210" preserveAspectRatio="none" aria-hidden="true">
+<g stroke="#808080" stroke-opacity=".55" stroke-width=".22" stroke-dasharray="1.4 1.2"><line x1="74.25" y1="0" x2="74.25" y2="210"/><line x1="148.5" y1="0" x2="148.5" y2="104.99"/><line x1="148.5" y1="105.01" x2="148.5" y2="210"/><line x1="222.75" y1="0" x2="222.75" y2="210"/><line x1="0" y1="105" x2="74.25" y2="105"/><line x1="222.75" y1="105" x2="297" y2="105"/></g>
+<line class="guide-cut" x1="74.25" y1="105" x2="222.75" y2="105" stroke="#555" stroke-opacity=".8" stroke-width=".3"/>
+<g transform="translate(78.25 105) scale(.09)" fill="none" stroke="#555" stroke-width="5" stroke-opacity=".9"><circle cx="-22" cy="-15" r="10" fill="#fff"/><circle cx="-22" cy="15" r="10" fill="#fff"/><path d="M-13-9 36 12M-13 9 36-12" stroke-linecap="round"/></g>
+</svg></div></div>
+<script>(function(){function over(b){var k=b.children,lo=1e9,hi=-1e9;for(var i=0;i<k.length;i++){lo=Math.min(lo,k[i].offsetTop);hi=Math.max(hi,k[i].offsetTop+k[i].offsetHeight);}return k.length>0&&hi-lo>b.clientHeight+1;}
+function fit(){var bad=0;document.querySelectorAll('.pg').forEach(function(p){var b=p.querySelector('.pg-body');var s=1;p.style.setProperty('--scale','1');while(over(b)&&s>0.5){s=Math.round((s-0.03)*100)/100;p.style.setProperty('--scale',String(s));}p.setAttribute('data-scale',String(s));if(over(b))bad++;});document.documentElement.setAttribute('data-fit',bad?'overflow':'ok');}
+var t;fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fit,120);});})();</script>
+</body>
+</html>

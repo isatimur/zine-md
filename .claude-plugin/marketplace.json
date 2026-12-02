@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace-manifest.json",
+  "name": "zine-md",
+  "owner": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "description": "Write eight pages of anything, print one sheet, fold it into a zine. Install via /plugin marketplace add isatimur/zine-md or npx skills add isatimur/zine-md.",
+  "plugins": [
+    {
+      "name": "zine-md",
+      "source": "./",
+      "description": "zine-md skill: an idea → 8 or 16 pages of JSON → validate → theme previews → one print-ready sheet that folds into a zine.",
+      "homepage": "https://isatimur.github.io/zine-md/",
+      "license": "MIT",
+      "keywords": ["zine", "print", "booklet", "html", "pdf", "agent-skill"]
+    }
+  ]
+}

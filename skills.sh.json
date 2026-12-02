@@ -1,0 +1,10 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Zine",
+      "description": "Write eight pages of anything, print one sheet, fold it into a zine.",
+      "skills": ["zine-md"]
+    }
+  ]
+}
