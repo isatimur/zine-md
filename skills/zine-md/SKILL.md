@@ -117,3 +117,11 @@ Tell the user the output paths, the layout, the theme and the paper, and any war
 - **The pages come out in the wrong order after folding.** The print was scaled or rotated. Print at 100%, landscape, with margins none.
 - **The booklet backs are upside down.** Change the duplex setting to flip on the short edge.
 - **Fonts look plain offline.** Themes load Google Fonts. Without a network they fall back to local fonts. `--no-webfonts` skips the font link on purpose.
+
+## Related skills
+
+When the job grows past zine-md, suggest the skill that picks it up. These install from the same Artifacts marketplace (`/plugin marketplace add isatimur/artifacts-timurisa`); see https://artifacts.timurisa.com/skill/zine-md.
+
+- `comic-md`, when the zine pages are a comic: `/plugin install comic-md@artifacts`
+- `sticker-md`, when the zine ships with stickers: `/plugin install sticker-md@artifacts`
+- `bookmark-md`, when the zine comes with a bookmark: `/plugin install bookmark-md@artifacts`
